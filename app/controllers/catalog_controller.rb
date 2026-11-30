@@ -230,6 +230,8 @@ class CatalogController < ApplicationController
     config.add_search_field "keyword", label: "Keyword" do |field|
       field.qt = "search"
       field.clause_params = { edismax: {} }
+      field.include_in_advanced_search = false
+      field.include_in_simple_select = false
     end
     config.add_search_field "name", label: "Name" do |field|
       field.qt = "search"
