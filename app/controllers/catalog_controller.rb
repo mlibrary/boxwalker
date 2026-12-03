@@ -35,7 +35,8 @@ class CatalogController < ApplicationController
       'collection.q': "{!terms f=id v=$row._root_}",
       'collection.defType': "lucene",
       'collection.fl': "*",
-      'collection.rows': 1
+      'collection.rows': 1,
+      'facet.mincount': 1
     }
 
     # Sets the indexed Solr field that will display with highlighted matches
