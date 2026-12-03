@@ -301,7 +301,9 @@ to_field "acqinfo_ssim", extract_xpath('./descgrp/acqinfo/*[local-name()!="head"
 to_field "language_ssim", extract_xpath("./did/langmaterial")
 to_field "containers_ssim" do |record, accumulator|
   record.xpath("./did/container").each do |node|
-    accumulator << [ node.attribute("type"), node.text ].join(" ").strip
+    container = [ node["type"].to_s.strip.upcase_first, node.text.strip ].reject(&:blank?).join(" ")
+    label = node["label"].to_s.strip
+    accumulator << [ label, container ].reject(&:blank?).join(", ")
   end
 end
 
