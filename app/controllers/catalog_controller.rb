@@ -164,13 +164,14 @@ class CatalogController < ApplicationController
                              }
                            }
     config.add_facet_field "repository", field: "repository_ssim", limit: 10
-    config.add_facet_field "collection", field: "collection_ssim", limit: 10
-    config.add_facet_field "creators", field: "creator_ssim", limit: 10
+    config.add_facet_field "collection", field: "collection_ssim", limit: 10, include_in_advanced_search: false
+    config.add_facet_field "creators", field: "creator_ssim", limit: 10, include_in_advanced_search: false
     config.add_facet_field "date_range", field: "date_range_isim", range: true
-    config.add_facet_field "level", field: "level_ssim", limit: 10, show: false
-    config.add_facet_field "names", field: "names_ssim", limit: 10
-    config.add_facet_field "places", field: "geogname_ssim", limit: 10
-    config.add_facet_field "access_subjects", field: "access_subjects_ssim", limit: 10
+    config.add_facet_field "level", field: "level_ssim", limit: 10, show: false, include_in_advanced_search: false
+    config.add_facet_field "names", field: "names_ssim", limit: 10, include_in_advanced_search: false
+    config.add_facet_field "places", field: "geogname_ssim", limit: 10, include_in_advanced_search: false
+    config.add_facet_field "access_subjects", field: "access_subjects_ssim", limit: 10, include_in_advanced_search: false
+
     # UM customization: Added formats
     config.add_facet_field "formats", field: "formats_ssim", limit: 10
 
@@ -230,6 +231,8 @@ class CatalogController < ApplicationController
     config.add_search_field "keyword", label: "Keyword" do |field|
       field.qt = "search"
       field.clause_params = { edismax: {} }
+      field.include_in_advanced_search = false
+      field.include_in_simple_select = false
     end
     config.add_search_field "name", label: "Name" do |field|
       field.qt = "search"

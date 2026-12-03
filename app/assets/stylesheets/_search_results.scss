@@ -181,6 +181,10 @@
   padding: 0.75rem 1.438rem;
 }
 
+#advanced_search_facets .facet-count {
+  display: none;
+}
+
 .advanced-facet-limits .card + .card {
   margin-top: 1rem;
 }
