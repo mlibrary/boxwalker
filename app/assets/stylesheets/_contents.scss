@@ -43,6 +43,23 @@
   }
 }
 
+#contents turbo-frame {
+  display: block;
+  position: relative;
+}
+#contents turbo-frame[busy] {
+  min-height: 3rem;
+}
+#contents turbo-frame[busy]::before {
+  content: "Loading...";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: start;
+  background: rgba(255, 255, 255, 0.75);
+  z-index: 10;
+}
+
 .btn-outline-request {
   border: 1px solid var.$color-neutral-100;
   color: var.$color-blue-400;
