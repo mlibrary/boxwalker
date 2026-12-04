@@ -43,21 +43,15 @@
   }
 }
 
-#contents turbo-frame {
+#contents > turbo-frame {
   display: block;
-  position: relative;
 }
-#contents turbo-frame[busy] {
-  min-height: 3rem;
-}
-#contents turbo-frame[busy]::before {
+
+#contents > turbo-frame[busy]::before {
   content: "Loading...";
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: start;
-  background: rgba(255, 255, 255, 0.75);
-  z-index: 10;
+  display: block;
+  padding-bottom: 1rem;
+  font-size: 1em;
 }
 
 .btn-outline-request {
