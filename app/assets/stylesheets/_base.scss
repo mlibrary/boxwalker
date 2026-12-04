@@ -19,8 +19,9 @@ html {
 }
 
 html:has(body.blacklight-catalog-show) {
-  // Lazy-loaded Contents can move anchor targets during an animated scroll.
+  // Jump instead of gliding, so Contents loading above an anchor can't be seen shifting it.
   scroll-behavior: auto;
+  // Keep anchor targets below the sticky Request toolbar.
   scroll-padding-top: 6rem;
 }
 
