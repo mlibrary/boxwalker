@@ -371,6 +371,17 @@
    <copyField source="scopecontent_tesim" dest="text" />
    <copyField source="separatedmaterial_tesim" dest="text" />
    <copyField source="userestrict_tesim" dest="text" />
+   <copyField source="otherfindaid_tesim" dest="text" />
+   <copyField source="prefercite_tesim" dest="text" />
+   <!-- other displayed fields that should be keyword-searchable -->
+   <copyField source="authors_creators_tesim" dest="text" />
+   <copyField source="other_tesim" dest="text" />
+   <copyField source="dimensions_tesim" dest="text" />
+   <copyField source="physfacet_tesim" dest="text" />
+   <copyField source="extent_tesim" dest="text" />
+   <copyField source="formats_ssim" dest="text" />
+   <copyField source="creator_ssim" dest="text" />
+   <copyField source="descrules_ssm" dest="text" />
    <!-- did searchable notes (DID_SEARCHABLE_NOTES_FIELDS) -->
    <copyField source="abstract_tesim" dest="text" />
    <copyField source="materialspec_tesim" dest="text" />

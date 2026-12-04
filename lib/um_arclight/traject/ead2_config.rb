@@ -176,6 +176,7 @@ to_field "access_terms_ssm", extract_xpath('/ead/archdesc/userestrict/*[local-na
 
 to_field "acqinfo_ssim", extract_xpath('/ead/archdesc/acqinfo/*[local-name()!="head"]')
 to_field "acqinfo_ssim", extract_xpath('/ead/archdesc/descgrp/acqinfo/*[local-name()!="head"]')
+to_field "acqinfo_tesim", extract_xpath('/ead/archdesc/acqinfo/*[local-name()!="head"] | /ead/archdesc/descgrp/acqinfo/*[local-name()!="head"]')
 
 # UM customization: Added title to array
 to_field "access_subjects_ssim", extract_xpath("/ead/archdesc/controlaccess", to_text: false) do |_record, accumulator|
