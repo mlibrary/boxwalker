@@ -505,4 +505,11 @@ RSpec.describe "um_arclight/traject/ead2_config.rb" do
       expect(scrc_result["scopecontent_tesim"]).not_to be_empty
     end
   end
+
+  describe "searchable acqinfo" do
+    it "maps acqinfo_tesim alongside the display field acqinfo_ssim" do
+      expect(result["acqinfo_ssim"]).not_to be_empty
+      expect(result["acqinfo_tesim"]).not_to be_empty
+    end
+  end
 end
