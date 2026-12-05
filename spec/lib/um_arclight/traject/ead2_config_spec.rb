@@ -266,7 +266,7 @@ RSpec.describe "um_arclight/traject/ead2_config.rb" do
   end
 
   describe "container display" do
-    it "keeps each container's label, capitalized type, and text in EAD order" do
+    it "keeps each container's label (unless it repeats the type), capitalized type, and text in EAD order" do
       xml = <<~EAD
         <ead>
           <eadheader><eadid>container-test</eadid></eadheader>
@@ -282,6 +282,10 @@ RSpec.describe "um_arclight/traject/ead2_config.rb" do
               <container label="Mixed Materials" type="Box"/>
               <container label="Box" type="box">4</container>
               <container label="F" type="Folder">5</container>
+              <container label="Oversize Box" type="box">8</container>
+              <container label="vol." type="volume">9</container>
+              <container label="Volumes" type="volume">10-11</container>
+              <container label="Box A" type="box">12</container>
               <container label=" " type="Box">6</container>
               <container>7</container>
             </did></c01></dsc>
@@ -301,9 +305,12 @@ RSpec.describe "um_arclight/traject/ead2_config.rb" do
       expect(component["containers_ssim"]).to eq [
         "Mixed Materials, Box 1", "Box 1", "Photographs, Box 1", "mixed materials, Oversize 2",
         "Mixed Materials, 3", "Mixed Materials, Box",
-        "Box, Box 4", "F, Folder 5", "Box 6", "7"
+        "Box 4", "Folder 5", "Oversize Box 8", "Volume 9", "Volume 10-11", "Box A, Box 12",
+        "Box 6", "7"
       ]
-      expect(component["container_types_ssim"]).to eq [ "Box", "Box", "box", "Oversize", "Box", "box", "Folder", "Box" ]
+      expect(component["container_types_ssim"]).to eq [
+        "Box", "Box", "box", "Oversize", "Box", "box", "Folder", "box", "volume", "volume", "box", "Box"
+      ]
     end
   end
 
