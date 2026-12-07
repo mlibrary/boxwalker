@@ -1,5 +1,6 @@
 shared:
   default_contact_link: mailto:digital-collections-help@umich.edu
-  qualtrics_survey_link: <%= ENV['QUALTRICS_SURVEY_LINK'] %>
+  qualtrics_survey_link: <%= ENV["QUALTRICS_SURVEY_LINK"] %>
+  how_to_use_link: <%= ENV["HOW_TO_USE_LINK"] %>
   # Set only in production via findingaids-argocd env_additions; blank disables GTM
   google_tag_manager_id: <%= ENV["GOOGLE_TAG_MANAGER_ID"] %>
