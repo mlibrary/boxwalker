@@ -379,7 +379,6 @@
    <!-- extent_tesim holds the full physdesc text, including physfacet and dimensions, so those are not copied separately -->
    <copyField source="extent_tesim" dest="text" />
    <copyField source="formats_ssim" dest="text" />
-   <copyField source="creator_ssim" dest="text" />
    <copyField source="descrules_ssm" dest="text" />
    <!-- did searchable notes (DID_SEARCHABLE_NOTES_FIELDS) -->
    <copyField source="abstract_tesim" dest="text" />

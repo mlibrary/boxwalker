@@ -16,7 +16,6 @@ RSpec.describe "Solr schema keyword searchability" do
     other_tesim
     extent_tesim
     formats_ssim
-    creator_ssim
     descrules_ssm
   ]
 

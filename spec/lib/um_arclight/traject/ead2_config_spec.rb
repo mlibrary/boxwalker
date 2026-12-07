@@ -578,7 +578,6 @@ RSpec.describe "um_arclight/traject/ead2_config.rb" do
       "dimensions_tesim" => "8 x 10 inches",
       "physfacet_tesim" => "Black and white photographs",
       "extent_tesim" => "2 linear feet",
-      "creator_ssim" => "Fixture Creator",
       "formats_ssim" => "Photographs",
       "authors_creators_tesim" => "Test Author"
     }.each do |field, text|
