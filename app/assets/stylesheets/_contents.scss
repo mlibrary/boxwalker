@@ -43,6 +43,17 @@
   }
 }
 
+#contents > turbo-frame, .nested-contents-container > turbo-frame {
+  display: block;
+}
+
+#contents > turbo-frame[busy]::before, .nested-contents-container > turbo-frame[busy]::before {
+  content: "Loading...";
+  display: block;
+  padding-bottom: 1rem;
+  font-size: 1em;
+}
+
 .btn-outline-request {
   border: 1px solid var.$color-neutral-100;
   color: var.$color-blue-400;

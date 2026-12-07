@@ -97,6 +97,11 @@ span.request-checkbox-label {
   font-weight: var.$bold;
 }
 
+/* remove double horizontal lines */
+.title-container {
+  border-bottom: unset;
+}
+
 .al-show-actions-box svg.bi {
   color: var.$color-blue-500;
 }
