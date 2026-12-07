@@ -300,11 +300,26 @@ to_field "acqinfo_ssim", extract_xpath('./descgrp/acqinfo/*[local-name()!="head"
 to_field "acqinfo_tesim", extract_xpath('./acqinfo/*[local-name()!="head"] | ./descgrp/acqinfo/*[local-name()!="head"]')
 
 to_field "language_ssim", extract_xpath("./did/langmaterial")
+# Show the container label in front of the type ("Mixed Materials, Box 1"),
+# unless the label only repeats the type, which most repositories do.
 to_field "containers_ssim" do |record, accumulator|
   record.xpath("./did/container").each do |node|
-    container = [ node["type"].to_s.strip.upcase_first, node.text.strip ].reject(&:blank?).join(" ")
+    type = node["type"].to_s.strip
     label = node["label"].to_s.strip
-    accumulator << [ label, container ].reject(&:blank?).join(", ")
+    text = node.text.strip
+    container = [ type.upcase_first, text ].reject(&:blank?).join(" ")
+    t = type.downcase
+    l = label.downcase.delete_suffix(".")
+
+    if label.blank? || (t.present? && (t.start_with?(l) || l == "#{t}s"))
+      # Box/Box, F/Folder, vol./Volume, Volumes/Volume -> "Box 4"
+      accumulator << container
+    elsif t.present? && l.split(/\s+/).last == t
+      # Oversize Box/box -> "Oversize Box 26"
+      accumulator << [ label, text ].reject(&:blank?).join(" ")
+    else
+      accumulator << [ label, container ].join(", ")
+    end
   end
 end
 
