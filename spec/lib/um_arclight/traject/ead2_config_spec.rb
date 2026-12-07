@@ -553,4 +553,42 @@ RSpec.describe "um_arclight/traject/ead2_config.rb" do
       expect(result["descrules_ssm"]).not_to be_empty
     end
   end
+
+  describe "other displayed fields copied into text" do
+    before(:context) do
+      fixture_path = Rails.root.join("spec/fixtures/scrc/umich-scl-searchable-fields.xml")
+      record = File.open(fixture_path, "r:UTF-8:UTF-8") do |file|
+        CompressedReader.new(file, {}).first
+      end
+      indexer = Traject::Indexer::NokogiriIndexer.new.tap do |i|
+        i.settings do
+          provide "repository", "scrc"
+          provide "writer_class_name", "Traject::ArrayWriter"
+        end
+        i.load_config_file(Rails.root.join("lib/um_arclight/traject/ead2_config.rb"))
+      end
+      @searchable_result = indexer.map_record(record)
+    end
+
+    let(:searchable_result) { @searchable_result }
+
+    {
+      "otherfindaid_tesim" => "card index",
+      "other_tesim" => "Bare paragraph",
+      "dimensions_tesim" => "8 x 10 inches",
+      "physfacet_tesim" => "Black and white photographs",
+      "extent_tesim" => "2 linear feet",
+      "creator_ssim" => "Fixture Creator",
+      "formats_ssim" => "Photographs",
+      "authors_creators_tesim" => "Test Author"
+    }.each do |field, text|
+      it "maps #{field}" do
+        expect(searchable_result[field].join).to include text
+      end
+    end
+
+    it "maps prefercite_tesim" do
+      expect(result["prefercite_tesim"]).not_to be_empty
+    end
+  end
 end
