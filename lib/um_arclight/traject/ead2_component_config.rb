@@ -297,6 +297,7 @@ end
 
 to_field "acqinfo_ssim", extract_xpath('./acqinfo/*[local-name()!="head"]')
 to_field "acqinfo_ssim", extract_xpath('./descgrp/acqinfo/*[local-name()!="head"]')
+to_field "acqinfo_tesim", extract_xpath('./acqinfo/*[local-name()!="head"] | ./descgrp/acqinfo/*[local-name()!="head"]')
 
 to_field "language_ssim", extract_xpath("./did/langmaterial")
 to_field "containers_ssim" do |record, accumulator|
