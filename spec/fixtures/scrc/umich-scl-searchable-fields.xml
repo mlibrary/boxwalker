@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ead>
+ <eadheader>
+ <eadid countrycode="us" mainagencycode="MiU">umich-scl-searchable</eadid>
+ <filedesc>
+ <titlestmt>
+ <titleproper>Finding Aid for Searchable Fields Fixture</titleproper>
+ <author>Finding aid created by Test Author, 2026</author>
+ </titlestmt>
+ </filedesc>
+ </eadheader>
+ <archdesc level="collection">
+ <did>
+ <unittitle>Searchable Fields Fixture</unittitle>
+ <unitid>SEARCHABLE</unitid>
+ <physdesc>
+ <extent>2 linear feet</extent>
+ <physfacet>Black and white photographs</physfacet>
+ <dimensions>8 x 10 inches</dimensions>
+ </physdesc>
+ <repository><corpname>University of Michigan Library (Special Collections Research Center)</corpname></repository>
+ </did>
+ <descgrp type="admin">
+ <p>Bare paragraph captured as other.</p>
+ <otherfindaid>
+ <p>A card index is available in the reading room.</p>
+ </otherfindaid>
+ </descgrp>
+ <controlaccess>
+ <genreform>Photographs</genreform>
+ </controlaccess>
+ <dsc type="combined">
+ <c01 id="searchable_series1" level="series">
+ <did>
+ <unittitle>Series one</unittitle>
+ </did>
+ </c01>
+ </dsc>
+ </archdesc>
+</ead>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ead>
+ <eadheader>
+ <eadid countrycode="us" mainagencycode="MiU">umich-scl-compacq</eadid>
+ <filedesc>
+ <titlestmt>
+ <titleproper>Finding Aid for Component Acquisition Fixture</titleproper>
+ <author>Finding aid created by Test Author, 2026</author>
+ </titlestmt>
+ </filedesc>
+ </eadheader>
+ <archdesc level="collection">
+ <did>
+ <unittitle>Component Acquisition Fixture</unittitle>
+ <unitid>COMPACQ</unitid>
+ <physdesc>
+ <extent>1 linear foot</extent>
+ </physdesc>
+ <repository><corpname>University of Michigan Library (Special Collections Research Center)</corpname></repository>
+ </did>
+ <dsc type="combined">
+ <c01 id="compacq_series1" level="series">
+ <did>
+ <unittitle>Series with direct acquisition note</unittitle>
+ </did>
+ <acqinfo>
+ <p>Gift of the Smith family, 1990.</p>
+ </acqinfo>
+ </c01>
+ <c01 id="compacq_series2" level="series">
+ <did>
+ <unittitle>Series with acquisition note in descgrp</unittitle>
+ </did>
+ <descgrp type="admin">
+ <acqinfo>
+ <p>Purchased from the Jones estate, 1995.</p>
+ </acqinfo>
+ </descgrp>
+ </c01>
+ </dsc>
+ </archdesc>
+</ead>

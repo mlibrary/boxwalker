@@ -505,4 +505,93 @@ RSpec.describe "um_arclight/traject/ead2_config.rb" do
       expect(scrc_result["scopecontent_tesim"]).not_to be_empty
     end
   end
+
+  describe "searchable acqinfo" do
+    it "maps acqinfo_tesim alongside the display field acqinfo_ssim" do
+      expect(result["acqinfo_ssim"]).not_to be_empty
+      expect(result["acqinfo_tesim"]).not_to be_empty
+    end
+
+    describe "component acqinfo" do
+      before(:context) do
+        fixture_path = Rails.root.join("spec/fixtures/scrc/umich-scl-component-acqinfo.xml")
+        record = File.open(fixture_path, "r:UTF-8:UTF-8") do |file|
+          CompressedReader.new(file, {}).first
+        end
+        indexer = Traject::Indexer::NokogiriIndexer.new.tap do |i|
+          i.settings do
+            provide "repository", "scrc"
+            provide "writer_class_name", "Traject::ArrayWriter"
+          end
+          i.load_config_file(Rails.root.join("lib/um_arclight/traject/ead2_config.rb"))
+        end
+        @components = indexer.map_record(record)["components"]
+      end
+
+      it "maps acqinfo_tesim alongside acqinfo_ssim for a direct acqinfo" do
+        component = @components.first
+
+        expect(component["acqinfo_ssim"].join).to include "Smith family"
+        expect(component["acqinfo_tesim"].join).to include "Smith family"
+      end
+
+      it "maps acqinfo_tesim alongside acqinfo_ssim for acqinfo in descgrp" do
+        component = @components.last
+
+        expect(component["acqinfo_ssim"].join).to include "Jones estate"
+        expect(component["acqinfo_tesim"].join).to include "Jones estate"
+      end
+    end
+  end
+
+  describe "searchable header fields" do
+    it "maps authors_creators_tesim from the titlestmt author" do
+      expect(result["authors_creators_tesim"].join).to include "Michelle Sweetser"
+    end
+
+    it "maps descrules_ssm from profiledesc" do
+      expect(result["descrules_ssm"]).not_to be_empty
+    end
+  end
+
+  describe "other displayed fields copied into text" do
+    before(:context) do
+      fixture_path = Rails.root.join("spec/fixtures/scrc/umich-scl-searchable-fields.xml")
+      record = File.open(fixture_path, "r:UTF-8:UTF-8") do |file|
+        CompressedReader.new(file, {}).first
+      end
+      indexer = Traject::Indexer::NokogiriIndexer.new.tap do |i|
+        i.settings do
+          provide "repository", "scrc"
+          provide "writer_class_name", "Traject::ArrayWriter"
+        end
+        i.load_config_file(Rails.root.join("lib/um_arclight/traject/ead2_config.rb"))
+      end
+      @searchable_result = indexer.map_record(record)
+    end
+
+    let(:searchable_result) { @searchable_result }
+
+    {
+      "otherfindaid_tesim" => "card index",
+      "other_tesim" => "Bare paragraph",
+      "dimensions_tesim" => "8 x 10 inches",
+      "physfacet_tesim" => "Black and white photographs",
+      "extent_tesim" => "2 linear feet",
+      "formats_ssim" => "Photographs",
+      "authors_creators_tesim" => "Test Author"
+    }.each do |field, text|
+      it "maps #{field}" do
+        expect(searchable_result[field].join).to include text
+      end
+    end
+
+    it "includes physfacet and dimensions text in extent_tesim, so they need no separate copyField" do
+      expect(searchable_result["extent_tesim"].join).to include("Black and white photographs").and include("8 x 10 inches")
+    end
+
+    it "maps prefercite_tesim" do
+      expect(result["prefercite_tesim"]).not_to be_empty
+    end
+  end
 end
