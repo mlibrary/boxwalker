@@ -43,11 +43,11 @@
   }
 }
 
-#contents > turbo-frame {
+#contents > turbo-frame, .nested-contents-container > turbo-frame {
   display: block;
 }
 
-#contents > turbo-frame[busy]::before {
+#contents > turbo-frame[busy]::before, .nested-contents-container > turbo-frame[busy]::before {
   content: "Loading...";
   display: block;
   padding-bottom: 1rem;
