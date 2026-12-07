@@ -14,8 +14,6 @@ RSpec.describe "Solr schema keyword searchability" do
     otherfindaid_tesim
     prefercite_tesim
     other_tesim
-    dimensions_tesim
-    physfacet_tesim
     extent_tesim
     formats_ssim
     creator_ssim

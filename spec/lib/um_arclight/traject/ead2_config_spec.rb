@@ -587,6 +587,10 @@ RSpec.describe "um_arclight/traject/ead2_config.rb" do
       end
     end
 
+    it "includes physfacet and dimensions text in extent_tesim, so they need no separate copyField" do
+      expect(searchable_result["extent_tesim"].join).to include("Black and white photographs").and include("8 x 10 inches")
+    end
+
     it "maps prefercite_tesim" do
       expect(result["prefercite_tesim"]).not_to be_empty
     end

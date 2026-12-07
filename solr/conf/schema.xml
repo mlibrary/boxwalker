@@ -376,8 +376,7 @@
    <!-- other displayed fields that should be keyword-searchable -->
    <copyField source="authors_creators_tesim" dest="text" />
    <copyField source="other_tesim" dest="text" />
-   <copyField source="dimensions_tesim" dest="text" />
-   <copyField source="physfacet_tesim" dest="text" />
+   <!-- extent_tesim holds the full physdesc text, including physfacet and dimensions, so those are not copied separately -->
    <copyField source="extent_tesim" dest="text" />
    <copyField source="formats_ssim" dest="text" />
    <copyField source="creator_ssim" dest="text" />
