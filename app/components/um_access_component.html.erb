@@ -5,7 +5,11 @@
 <% end %>
 
 <% if access_content.present? %>
-<div id="<%= t('arclight.views.show.sections.access_field').parameterize %>">
+<div id="<%= t('arclight.views.show.sections.access_field').parameterize %>"
+     data-controller="access-anchor"
+     data-action="hashchange@window->access-anchor#hold turbo:frame-load@document->access-anchor#realign
+                  wheel@window->access-anchor#release:passive touchstart@window->access-anchor#release:passive
+                  pointerdown@window->access-anchor#release keydown@window->access-anchor#release">
   <h2 class="al-show-sub-heading"><%= t 'arclight.views.show.sections.access_field' %></h2>
   <%= render UmMaterialsAccessComponent.new(document: presenter.document) %>
   <%= access_content %>
