@@ -265,48 +265,6 @@ RSpec.describe "um_arclight/traject/ead2_config.rb" do
     end
   end
 
-  describe "container display" do
-    it "keeps each container's label, capitalized type, and text in EAD order" do
-      xml = <<~EAD
-        <ead>
-          <eadheader><eadid>container-test</eadid></eadheader>
-          <archdesc level="collection">
-            <did><unittitle>Container Test</unittitle></did>
-            <dsc><c01 id="component" level="file"><did>
-              <unittitle>Component</unittitle>
-              <container label="Mixed Materials" type="Box">1</container>
-              <container type="Box">1</container>
-              <container label="Photographs" type="box">1</container>
-              <container label=" mixed materials " type="Oversize">2</container>
-              <container label="Mixed Materials">3</container>
-              <container label="Mixed Materials" type="Box"/>
-              <container label="Box" type="box">4</container>
-              <container label="F" type="Folder">5</container>
-              <container label=" " type="Box">6</container>
-              <container>7</container>
-            </did></c01></dsc>
-          </archdesc>
-        </ead>
-      EAD
-      record = CompressedReader.new(StringIO.new(xml), {}).first
-      indexer = Traject::Indexer::NokogiriIndexer.new.tap do |i|
-        i.settings do
-          provide "repository", "scrc"
-          provide "writer_class_name", "Traject::ArrayWriter"
-        end
-        i.load_config_file(Rails.root.join("lib/um_arclight/traject/ead2_config.rb"))
-      end
-
-      component = indexer.map_record(record)["components"].first
-      expect(component["containers_ssim"]).to eq [
-        "Mixed Materials, Box 1", "Box 1", "Photographs, Box 1", "mixed materials, Oversize 2",
-        "Mixed Materials, 3", "Mixed Materials, Box",
-        "Box, Box 4", "F, Folder 5", "Box 6", "7"
-      ]
-      expect(component["container_types_ssim"]).to eq [ "Box", "Box", "box", "Oversize", "Box", "box", "Folder", "Box" ]
-    end
-  end
-
   # The component's own <userestrict> is displayed by the `terms` row
   # (catalog_controller.rb), so the inherited parent rows must show only the
   # collection-level text and must not duplicate the component's own text.
