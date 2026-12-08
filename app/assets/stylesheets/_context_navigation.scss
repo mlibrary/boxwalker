@@ -96,12 +96,6 @@
   display: inline-block;
 }
 
-/* Hide existing frame content while loading */
-body #collection-context turbo-frame[busy] > *,
-body #collection-context turbo-frame[src]:not([complete]) > * {
-  display: none;
-}
-
 /* Plain "Loading..." text, overriding ArcLight's "placeholder-glow" */
 body #collection-context turbo-frame[busy]::before,
 body #collection-context turbo-frame[src]:not([complete])::before {
@@ -118,12 +112,6 @@ body #collection-context turbo-frame[src]:not([complete])::before {
   min-height: 0;
   margin-left: 0;
   vertical-align: baseline;
-}
-
-/* show only one "Loading..." instance and keep Expand hidden until the first batch of children has loaded. */
-body #collection-context turbo-frame[busy] ~ turbo-frame,
-body #collection-context turbo-frame[src]:not([complete]) ~ turbo-frame {
-  display: none;
 }
 
 .al-actions-box-container .bi-archive-fill {
