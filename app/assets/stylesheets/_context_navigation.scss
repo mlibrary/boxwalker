@@ -92,28 +92,6 @@
   justify-content: center;
 }
 
-#collection-context turbo-frame {
-  display: inline-block;
-}
-
-/* Plain "Loading..." text, overriding ArcLight's "placeholder-glow" */
-body #collection-context turbo-frame[busy]::before,
-body #collection-context turbo-frame[src]:not([complete])::before {
-  content: "Loading...";
-  display: inline-block;
-  padding-bottom: 1rem;
-  font-size: 1em;
-
-  /* Cancel ArcLight's placeholder-bar styles */
-  animation: none;
-  background-color: transparent;
-  opacity: 1;
-  cursor: default;
-  min-height: 0;
-  margin-left: 0;
-  vertical-align: baseline;
-}
-
 .al-actions-box-container .bi-archive-fill {
   margin-right: 0.5rem;
 }
@@ -182,4 +160,22 @@ body #collection-context turbo-frame[src]:not([complete])::before {
       display: inline;
     }
   }
+}
+
+/* Plain "Loading..." text, overriding ArcLight's "placeholder-glow" */
+body #collection-context turbo-frame[busy]::before,
+body #collection-context turbo-frame[src]:not([complete])::before {
+  content: "Loading...";
+  display: inline-block;
+  padding-bottom: 1rem;
+  font-size: 1em;
+
+  /* Cancel ArcLight's placeholder-bar styles */
+  animation: none;
+  background-color: transparent;
+  opacity: 1;
+  cursor: default;
+  min-height: 0;
+  margin-left: 0;
+  vertical-align: baseline;
 }
