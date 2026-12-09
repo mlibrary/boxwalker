@@ -43,25 +43,6 @@
   }
 }
 
-#contents > turbo-frame,
-.nested-contents-container > turbo-frame {
-  display: block;
-}
-
-#contents turbo-frame[busy] > * {
-  display: none;
-}
-
-#contents > turbo-frame[busy]::before,
-#contents > turbo-frame[src]:not([complete])::before,
-.nested-contents-container > turbo-frame[busy]::before,
-.nested-contents-container > turbo-frame[src]:not([complete])::before {
-  content: "Loading...";
-  display: block;
-  padding-bottom: 1rem;
-  font-size: 1em;
-}
-
 .btn-outline-request {
   border: 1px solid var.$color-neutral-100;
   color: var.$color-blue-400;
@@ -142,5 +123,15 @@ h3.document-title-heading {
   left: 0;
   right: 0;
   border-top: 1px dotted var.$color-neutral-100;
+}
+
+#contents > turbo-frame[busy]::before,
+#contents > turbo-frame[src]:not([complete])::before,
+.nested-contents-container > turbo-frame[busy]::before,
+.nested-contents-container > turbo-frame[src]:not([complete])::before {
+  content: "Loading...";
+  display: block;
+  padding-bottom: 1rem;
+  font-size: 1em;
 }
 
