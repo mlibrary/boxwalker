@@ -109,7 +109,7 @@ services:
     depends_on:
       zookeeper:
         condition: service_healthy
-    image: solr:9.7
+    image: solr:9.11
     volumes:
       - solr-data:/var/solr
       - $PWD/solr/conf:/opt/solr/conf
@@ -125,6 +125,8 @@ services:
     environment:
       - SOLR_JAVA_MEM=-Xms1024m -Xmx1024m
       - SOLR_HEAP=1024m
+      - SOLR_MODULES=analysis-extras
+      - SOLR_OPTS=-Dsolr.config.lib.enabled=true
       - ZK_HOST=zookeeper:2181
   zookeeper:
     image: zookeeper
