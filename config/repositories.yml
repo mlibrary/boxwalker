@@ -1,3 +1,10 @@
+# IMPORTANT
+# The feedback form in production uses the repository slug to configure 
+# the email address for the repository (e.g. umich-findingaids-feedback-bhl@umich.edu)
+# If you add a new repository, make sure to create a new email group
+# or add an alias to dlps-help@umich.edu.
+# https://mlit.atlassian.net/wiki/spaces/LDLA/pages/12019466241/Feedback+mechanisms
+
 bhl:
   name: 'University of Michigan Bentley Historical Library'
   slug: 'bhl'
