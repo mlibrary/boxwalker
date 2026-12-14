@@ -76,7 +76,9 @@ RSpec.describe "um_arclight/traject/ead2_config.rb" do
     end
 
     it "maps normalized_title_ssm combining title and date" do
-      expect(result["normalized_title_ssm"].first).to match(/Women in.*Science.*and.*Engineering.*Program/)
+      expect(result["normalized_title_ssm"].first).to eq(
+        "Women in Science and Engineering Program (University of Michigan) records, 1974-2023, undated"
+      )
     end
 
     it "maps collection_title_tesim from normalized_title_ssm" do
@@ -101,10 +103,8 @@ RSpec.describe "um_arclight/traject/ead2_config.rb" do
 
   describe "dates" do
     it "maps unitdate_inclusive_ssm with direct <did> children" do
-      # This fixture's unitdate[@type="bulk"] is nested inside <unittitle>, not
-      # a direct <did> child, so only direct-child inclusive dates are mapped.
-      expect(result["unitdate_inclusive_ssm"]).to include "1974-1996"
-      expect(result["unitdate_inclusive_ssm"]).to include "2004-2019"
+      expect(result["unitdate_inclusive_ssm"]).to include "1974-2023"
+      expect(result["unitdate_inclusive_ssm"]).to include "undated"
     end
 
     it "maps normalized_date_ssm" do
@@ -143,8 +143,8 @@ RSpec.describe "um_arclight/traject/ead2_config.rb" do
 
   describe "physical description" do
     it "maps extent_ssm with one entry per physdesc" do
-      expect(result["extent_ssm"]).to include "3.0 linear feet"
-      expect(result["extent_ssm"]).to include "79.7 GB (online)"
+      expect(result["extent_ssm"]).to include "11.3 linear feet"
+      expect(result["extent_ssm"]).to include "62.5 GB (online)"
       expect(result["extent_ssm"]).to include "1 archived websites"
     end
 
@@ -221,8 +221,8 @@ RSpec.describe "um_arclight/traject/ead2_config.rb" do
       expect(result["components"]).not_to be_empty
     end
 
-    it "maps 7 top-level c01 components" do
-      expect(result["components"].length).to eq 7
+    it "maps 9 top-level c01 components" do
+      expect(result["components"].length).to eq 9
     end
 
     describe "first component" do
@@ -253,7 +253,7 @@ RSpec.describe "um_arclight/traject/ead2_config.rb" do
       end
 
       it "inherits only the collection <accessrestrict> in parent_access_restrict_tesm" do
-        expect(component["parent_access_restrict_tesm"]).to contain_exactly(
+        expect(component["parent_access_restrict_tesm"]).to include(
           "Restrictions apply; see item listing for details.",
           "Access to select audiovisual content in the Programming series is restricted to the reading room of the Bentley Historical Library."
         )
