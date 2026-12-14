@@ -69,6 +69,20 @@ RSpec.describe "um_arclight/traject/ead2_config.rb" do
   end
 
   describe "title" do
+    before(:context) do
+      fixture_path = Rails.root.join("spec/fixtures/clements/umich-wcl-M-4333eas.xml")
+      record = File.open(fixture_path, "r:UTF-8:UTF-8") do |file|
+        CompressedReader.new(file, {}).first
+      end
+      @record_with_nested_unitdates_and_bulk = index_fixture(xml: record, repository: "clements")
+
+      fixture_path = Rails.root.join("spec/fixtures/bhl/umich-bhl-0737.xml")
+      record = File.open(fixture_path, "r:UTF-8:UTF-8") do |file|
+        CompressedReader.new(file, {}).first
+      end
+      @record_with_separate_unitdates_and_bulk = index_fixture(xml: record, repository: "bhl")
+    end
+
     # CompressedReader collapses whitespace in the XML string, but Nokogiri's .text
     # still concatenates text nodes across <emph> element boundaries which can
     # introduce adjacent spaces from both sides of the tag.
@@ -83,6 +97,18 @@ RSpec.describe "um_arclight/traject/ead2_config.rb" do
     it "maps normalized_title_ssm combining title and date" do
       expect(result["normalized_title_ssm"].first).to eq(
         "Women in Science and Engineering Program (University of Michigan) records, 1974-2023, undated"
+      )
+    end
+
+    it "maps normalized_title_ssm when bulk date(s) are present and unitdates are nested" do
+      expect(@record_with_nested_unitdates_and_bulk["normalized_title_ssm"].first).to eq(
+        "Amanda Easterday diary, 1869-1876 (majority within 1869)"
+      )
+    end
+
+    it "maps normalized_title_ssm when bulk date(s) are present and unitdates are separate" do
+      expect(@record_with_separate_unitdates_and_bulk["normalized_title_ssm"].first).to eq(
+        "Gargoyle records, 1910-2018 (majority within 1993-1999)"
       )
     end
 
@@ -107,13 +133,27 @@ RSpec.describe "um_arclight/traject/ead2_config.rb" do
   end
 
   describe "dates" do
+    before(:context) do
+      fixture_path = Rails.root.join("spec/fixtures/bhl/umich-bhl-0737.xml")
+      record = File.open(fixture_path, "r:UTF-8:UTF-8") do |file|
+        CompressedReader.new(file, {}).first
+      end
+      @record_with_separate_unitdates_and_bulk = index_fixture(xml: record, repository: "bhl")
+    end
+
     it "maps unitdate_inclusive_ssm with direct <did> children" do
       expect(result["unitdate_inclusive_ssm"]).to include "1974-2023"
       expect(result["unitdate_inclusive_ssm"]).to include "undated"
     end
 
     it "maps normalized_date_ssm" do
-      expect(result["normalized_date_ssm"].first).not_to be_nil
+      expect(result["normalized_date_ssm"].first).to eq "1974-2023, undated"
+    end
+
+    it "maps normalized_date_ssm with when bulk date(s) are present" do
+      expect(@record_with_separate_unitdates_and_bulk["normalized_date_ssm"].first).to eq(
+        "1910-2018 (majority within 1993-1999)"
+      )
     end
 
     it "maps date_range_isim as an array of integers" do
