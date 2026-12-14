@@ -7,7 +7,13 @@ ENV['RAILS_ENV'] ||= 'test'
 require_relative '../config/environment'
 # Prevent database truncation if the environment is production
 abort("The Rails environment is running in production mode!") if Rails.env.production?
-ENV['FINDING_AID_DATA'] ||= Rails.root.join('tmp/spec/data').to_s
+# Always use a dedicated test sandbox for FINDING_AID_DATA, regardless of any inherited
+# value (e.g. from the `app`/`resque` containers' own environment, which points at the
+# real ./data directory). Using `||=` here previously meant that running specs via
+# `docker compose exec app bin/rspec` would pick up the container's real
+# FINDING_AID_DATA=/opt/app-data, causing the before/after(:suite) hooks below to
+# rm_rf the real data directory instead of a scratch directory.
+ENV['FINDING_AID_DATA'] = Rails.root.join('tmp/spec/data').to_s
 # Uncomment the line below in case you have `--require rails_helper` in the `.rspec` file
 # that will avoid rails generators crashing because migrations haven't been run yet
 # return unless Rails.env.test?
@@ -39,13 +45,21 @@ rescue ActiveRecord::PendingMigrationError => e
   abort e.to_s.strip
 end
 RSpec.configure do |config|
+  # Safety net: never rm_rf a FINDING_AID_DATA path outside tmp/, in case it is
+  # ever reassigned to something unsafe (e.g. a real data directory).
   config.before(:suite) do
-    FileUtils.rm_rf(ENV['FINDING_AID_DATA'])
-    FileUtils.mkdir_p(ENV['FINDING_AID_DATA'])
+    finding_aid_data = ENV.fetch('FINDING_AID_DATA')
+    unless finding_aid_data.start_with?(Rails.root.join('tmp').to_s + File::SEPARATOR)
+      abort "Refusing to use FINDING_AID_DATA=#{finding_aid_data.inspect}; " \
+            "test suite will only operate under #{Rails.root.join('tmp')}."
+    end
+
+    FileUtils.rm_rf(finding_aid_data)
+    FileUtils.mkdir_p(finding_aid_data)
   end
 
   config.after(:suite) do
-    FileUtils.rm_rf(ENV['FINDING_AID_DATA'])
+    FileUtils.rm_rf(ENV.fetch('FINDING_AID_DATA'))
   end
 
   # Remove this line if you're not using ActiveRecord or ActiveRecord fixtures
