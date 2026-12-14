@@ -4,20 +4,25 @@ require "rails_helper"
 require "traject"
 require "traject/nokogiri_reader"
 
+
+def index_fixture(xml:, repository:)
+  indexer = Traject::Indexer::NokogiriIndexer.new.tap do |i|
+    i.settings do
+      provide "repository", repository
+      provide "writer_class_name", "Traject::ArrayWriter"
+    end
+    i.load_config_file(Rails.root.join("lib/um_arclight/traject/ead2_config.rb"))
+  end
+  indexer.map_record(xml)
+end
+
 RSpec.describe "um_arclight/traject/ead2_config.rb" do
   before(:context) do
     fixture_path = Rails.root.join("spec/fixtures/bhl/umich-bhl-032.xml")
     record = File.open(fixture_path, "r:UTF-8:UTF-8") do |file|
       CompressedReader.new(file, {}).first
     end
-    indexer = Traject::Indexer::NokogiriIndexer.new.tap do |i|
-      i.settings do
-        provide "repository", "bhl"
-        provide "writer_class_name", "Traject::ArrayWriter"
-      end
-      i.load_config_file(Rails.root.join("lib/um_arclight/traject/ead2_config.rb"))
-    end
-    @result = indexer.map_record(record)
+    @result = index_fixture(xml: record, repository: "bhl")
   end
 
   let(:result) { @result }
@@ -288,14 +293,7 @@ RSpec.describe "um_arclight/traject/ead2_config.rb" do
         target + "<userestrict><p>Component-specific use and permissions statement.</p></userestrict>"
       )
       record = CompressedReader.new(StringIO.new(xml), {}).first
-      indexer = Traject::Indexer::NokogiriIndexer.new.tap do |i|
-        i.settings do
-          provide "repository", "bhl"
-          provide "writer_class_name", "Traject::ArrayWriter"
-        end
-        i.load_config_file(Rails.root.join("lib/um_arclight/traject/ead2_config.rb"))
-      end
-      @injected_result = indexer.map_record(record)
+      @injected_result = index_fixture(xml: record, repository: "bhl")
     end
 
     subject(:component) do
@@ -425,14 +423,7 @@ RSpec.describe "um_arclight/traject/ead2_config.rb" do
       record = File.open(fixture_path, "r:UTF-8:UTF-8") do |file|
         CompressedReader.new(file, {}).first
       end
-      indexer = Traject::Indexer::NokogiriIndexer.new.tap do |i|
-        i.settings do
-          provide "repository", "scrc"
-          provide "writer_class_name", "Traject::ArrayWriter"
-        end
-        i.load_config_file(Rails.root.join("lib/um_arclight/traject/ead2_config.rb"))
-      end
-      @scrc_result = indexer.map_record(record)
+      @scrc_result = index_fixture(xml: record, repository: "scrc")
     end
 
     let(:scrc_result) { @scrc_result }
