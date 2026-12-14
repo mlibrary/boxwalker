@@ -282,8 +282,7 @@ RSpec.describe "um_arclight/traject/ead2_config.rb" do
     before(:context) do
       fixture_path = Rails.root.join("spec/fixtures/bhl/umich-bhl-032.xml")
       xml = File.read(fixture_path, encoding: "UTF-8")
-      target = '<c02 id="aspace_284d207da04e9640277a58b23d9576af" level="file">' \
-               "<did><unittitle>Background/History</unittitle></did>"
+      target = '<c02 id="aspace_284d207da04e9640277a58b23d9576af" level="file">'
       xml = xml.sub(
         target,
         target + "<userestrict><p>Component-specific use and permissions statement.</p></userestrict>"
