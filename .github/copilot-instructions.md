@@ -57,6 +57,24 @@ results page is Arclight's grouped-by-collection view; any custom Solr `rq` re-r
 Blacklight's `filter_search_state_fields` is enabled: any new query-string param must be added to
 `config.search_state_fields` (or the `SearchBuilder`) or it will silently be dropped from generated links.
 
+### Archive verification & backlog reingest (`rake boxwalker:*`)
+
+`FindingAid::ArchiveVerifier` (`app/services/finding_aid/archive_verifier.rb`) reads
+`FINDING_AID_DATA/verify_eads.json` and determines which eadids are missing their archived
+`xml/{repo_id}/{ead_id}.xml` or `pdf/{repo_id}/{ead_id}.pdf`. It's the shared backbone for four rake tasks:
+
+- `rake boxwalker:verify_eads` scans `FINDING_AID_DATA/ead/{repo_id}/*.xml`, normalizes each file's `<eadid>`
+  (namespaces are stripped first, since some EAD files declare a default XML namespace that would otherwise
+  prevent the `<eadid>` xpath from matching), and writes the full `eadid -> [repo_id/filename, ...]` map to
+  `FINDING_AID_DATA/verify_eads.json`. It also flags eadids shared by more than one file, and eadids matching a
+  `REDIRECT_MAP` (`config/redirect_map.rb`) source key (i.e. files still using an old, since-redirected id).
+- `rake boxwalker:verify_xmls` / `verify_pdfs` report (and `exit 1` on) any eadid backed by exactly one source
+  file that's missing its archived XML or PDF. Duplicate-key eadids are skipped — they have no single
+  unambiguous archive location to check.
+- `rake boxwalker:reingest` regenerates `verify_eads.json`, then calls `arclight:ingest_file` for the union of
+  eadids missing an archived XML or PDF (each reingested at most once, even if missing both); per-eadid
+  failures are caught and reported at the end rather than aborting the whole run.
+
 ### Services layout
 
 - `app/services/finding_aid/` — EAD ingest/index/package/delete logic (the core domain operations).
@@ -74,8 +92,10 @@ schema-setup races. In Docker Hybrid dev (Rails run on host against containerize
 `resque`/`app` containers mount only `./data`, not source — rebuild the image (`docker compose build resque`)
 after code changes before the worker picks them up.
 
-Solr collection name is `blacklight-collection`; config lives in `solr/conf/`; init it with
-`bin/bash ./solr/dev-init.sh`.
+Solr collection name is `blacklight-collection` in local dev (`solr/dev-init.sh` creates it from
+`solr/conf/`); k8s-hosted clusters use their own collection name (e.g. `boxwalker` in production, visible via
+the `SOLR_URL` env var) and are deployed separately — this repo has no automated mechanism for pushing
+`solr/conf/` to them, it's a manual zip + Solr Config API process.
 
 ## Key conventions
 
