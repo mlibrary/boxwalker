@@ -81,6 +81,12 @@ RSpec.describe "um_arclight/traject/ead2_config.rb" do
         CompressedReader.new(file, {}).first
       end
       @record_with_separate_unitdates_and_bulk = index_fixture(xml: record, repository: "bhl")
+
+      fixture_path = Rails.root.join("spec/fixtures/vrc/umich-vrc-koz.xml")
+      record = File.open(fixture_path, "r:UTF-8:UTF-8") do |file|
+        CompressedReader.new(file, {}).first
+      end
+      @record_with_no_unitdate = index_fixture(xml: record, repository: "vrc")
     end
 
     # CompressedReader collapses whitespace in the XML string, but Nokogiri's .text
@@ -110,6 +116,10 @@ RSpec.describe "um_arclight/traject/ead2_config.rb" do
       expect(@record_with_separate_unitdates_and_bulk["normalized_title_ssm"].first).to eq(
         "Gargoyle records, 1910-2018 (majority within 1993-1999)"
       )
+    end
+
+    it "maps normalized_title_ssm when there is no unitdate" do
+      expect(@record_with_no_unitdate["normalized_title_ssm"].first).to eq("Kozo Sasaki Collection")
     end
 
     it "maps collection_title_tesim from normalized_title_ssm" do

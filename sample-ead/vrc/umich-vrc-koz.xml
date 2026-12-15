@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE ead PUBLIC "+//ISBN 1-931666-00-8//DTD ead.dtd (Encoded Archival Description (EAD) Version 2002)//EN" "ead.dtd">
+<ead>
+
+<eadheader audience="internal" langencoding="iso639-2b" repositoryencoding="iso15511" dateencoding="iso8601" relatedencoding="Dublin Core">
+
+    <eadid countrycode="us" mainagencycode="MiAaUVRC" publicid="us//::miaauvrc//TXT us::miaauvrc::kozo_sasaki.xml//EN" encodinganalog="identifier">
+umich-vrc-koz</eadid>
+
+<filedesc><titlestmt><titleproper encodinganalog="title">Finding Aid for 
+Kozo Sasaki Collection
+
+</titleproper>
+<author encodinganalog="creator">Collection processed and finding aid created by Erin Platte and Wenjing Li, January 2014</author></titlestmt>
+
+<publicationstmt><publisher encodinganalog="publisher">Visual Resources Collections, Department of the History of Art, University of Michigan</publisher>
+<date encodinganalog="date">
+January, 2014</date></publicationstmt></filedesc>
+
+<profiledesc>
+<creation>Encoded finding aid created by 
+Erin Platte, 
+<date>March, 2014</date></creation>
+
+<langusage>The finding aid is written in <language langcode="eng">English.</language></langusage></profiledesc>
+
+<revisiondesc><change><date>20140326</date><item>Original encoding from Word 6.0 file using Word macros and oXygen.</item></change></revisiondesc></eadheader>
+
+<frontmatter><titlepage>
+
+<publisher>Visual Resources Collections<lb/>Department of the History of Art<lb/>University of Michigan</publisher>
+
+<titleproper>Finding aid for<lb/>
+Kozo Sasaki Collection
+</titleproper>
+
+<author>Finding aid created by<lb/> 
+Erin Platte and Wenjing Li, January 2014
+</author>
+
+</titlepage>
+</frontmatter>
+
+    <archdesc level="collection" audience="external" type="inventory" relatedencoding="MARC21"><did>
+        <origination><persname source="lcnaf" encodinganalog="100">Sasaki, Kozo, 1928-2002.</persname></origination><unittitle encodinganalog="245" type="main">Kozo Sasaki Collection
+        </unittitle><unittitle type="sort">Sasaki, Kozo Collection
+        </unittitle><physdesc><extent encodinganalog="300">3,185 items </extent></physdesc><langmaterial>The materials are in <language langcode="jpn" encodinganalog="041">Japanese.</language></langmaterial>
+        
+        <abstract> The Kozo Sasaki collection is comprised of approximately 3,185 images of Asian artwork.  The images are a compilation of slides and black &amp; white photographs taken by Dr. Kozo Sasaki. The artwork ranges from the Momoyama period (1573-1603) to the Taisho period (1912-1926).</abstract>
+        <repository encodinganalog="852"><corpname><subarea>Visual Resources Collections, Department of the History of Art</subarea>, University of Michigan</corpname><extptr href="vrcadd" show="embed" actuate="onload"/></repository></did><descgrp type="admin">
+            <acqinfo encodinganalog="541"><p><date type="accession">1996, 2000</date></p></acqinfo><accessrestrict encodinganalog="506"><p>This collection is open for research by appointment only. Collection materials may not be reproduced without the permission of the Head of the Visual Resources Collections and according to department and collection policies.</p></accessrestrict><userestrict encodinganalog="540"><p> Copyright status is unknown.</p></userestrict><prefercite encodinganalog="524"><p> Sasaki Kozo Collection, Visual Resources Collections, Department of the History of Art, College of Literature, Science, &amp; the Arts, The University of Michigan</p></prefercite></descgrp>
+        
+
+<bioghist encodinganalog="545">
+    <p>Dr. Kozo Sasaki was born in Kyoto, Japan, in 1928.  In 1951 he graduated from Waseda University, and the following year he began working at the Kyoto National Museum of Art. He returned to Waseda University in 1972, where he became a professor of Art History.  He also taught as a guest lecturer at the University of California, Berkeley, and the University of Michigan. His son, Kenichi Sasaki (b. 1962) received his undergraduate degree from the University of Michigan.  Kenichi Sasaki earned his doctorate in anthropology from Harvard University. Dr. Kenichi Sasaki works at Meiji University in Japan, where he focuses on archaeology in Japan, particularly the regional interaction during the Kofun period (250-538 CE). Dr. Sasaki, the elder, donated his personal research photographs and teaching slide collections to the University of Michigan in the 1980’s and 1990’s.  Dr. Kozo Sasaki died in 2002.</p>
+</bioghist>
+
+<arrangement encodinganalog="351">
+    <p>The collection is arranged in the following series:</p>
+    <list>
+    
+    <item>Series I: Slides
+    
+    <list><item>Sub-series I: Tales of Gyoki</item>
+    
+    <item>Sub-series II: Sho collection [Arranged by temple]</item>
+    
+    <item>Sub-series III: Japanese artwork</item>
+    
+    <item>Sub-series IV: Landscapes</item></list></item>
+    
+    <item>Series II: Lantern Slides
+    
+    <list><item>Sub-series I: Architecture
+    
+    <list><item>Sub-sub-series I: Syria</item>
+    
+    <item>Sub-sub-series II: Russia</item>
+    
+    <item>Sub-sub-series III: Armenia</item></list>
+    
+    Sub-series II: Sculpture and Painting</item>
+    
+    <item><list><item>Sub-sub-series I: Russia</item></list></item>
+    
+        <item>Series III: Photographs</item></list></item></list>
+    
+</arrangement>
+
+<scopecontent encodinganalog="520">
+    <p>The Kozo Sasaki collection contains 3,033 slides and 152 black &amp; white photographs taken by Dr. Kozo Sasaki himself.  The slides and photographs depict Asian artwork, primarily Japanese, ranging from the late 16th century to the early 20th century and cover the Momoyama (1573-1603) to Taisho periods (1912-1926). The majority of the images are Edo period paintings and hanging scrolls. Many of the slides were taken of art in situ. Also included in the collection are images of sculptures, ceramics, mandalas, woodblock prints, sketches, illustrations, decorative arts, and photographs of temples. A set of twelve Japanese handscrolls are captured in a series of 152 black &amp; white photographs.</p>
+</scopecontent>
+       
+<controlaccess><controlaccess><head>Subjects:</head>
+    <subject encodinganalog="650" source="lcsh">Architecture.</subject>
+    <subject encodinganalog="650" source="lcsh">Art, Chinese.</subject>
+    <subject encodinganalog="650" source="lcsh">Art, Japanese.</subject>
+    <subject encodinganalog="650" source="lcsh">Buddhist art.</subject>
+    <subject encodinganalog="650" source="lcsh">Hanging scrolls.</subject>
+    <geogname encodinganalog="651" source="lcsh">Kyoto (Japan)</geogname>
+    <subject encodinganalog="650" source="lcsh">Landscape.</subject>
+    <subject encodinganalog="650" source="lcsh">Mandala.</subject>
+    <subject encodinganalog="650" source="lcsh">Painting—China.</subject>
+    <subject encodinganalog="650" source="lcsh">Painting—Japan.</subject>
+    <subject encodinganalog="650" source="lcsh">Portraits.</subject>
+    <subject encodinganalog="650" source="lcsh">Shoji Screens.</subject>
+    <subject encodinganalog="650" source="lcsh">Statues.</subject>
+    <subject encodinganalog="650" source="lcsh">Textile fabrics.</subject>
+    
+</controlaccess>
+
+<controlaccess><head>Subjects - Visual Materials:</head>
+    <subject encodinganalog="650" source="lcsh">Calligraphy.</subject>
+    <subject encodinganalog="650" source="lcsh">Ceramics.</subject>
+    <geogname encodinganalog="651" source="lcsh">Chion-Ji Temple, Kyoto (Japan)</geogname>
+    <geogname encodinganalog="651" source="lcsh">Ebara-Ji Temple, Sakai (Japan)</geogname>
+    <geogname encodinganalog="651" source="lcsh">Horin-Ji Temple, Kyoto (Japan)</geogname>
+    <geogname encodinganalog="651" source="lcsh">Jinmuji Temple.</geogname>
+    <geogname encodinganalog="651" source="lcsh">Manpuku-Ji temple, Kyoto (Japan)</geogname>
+    <geogname encodinganalog="651" source="lcsh">Shoju-Ji Temple, Yugawa (Japan)</geogname>
+    <geogname encodinganalog="651" source="lcsh">Sounji temple,Hakone (Japan)</geogname>
+    <geogname encodinganalog="651" source="lcsh">Tokaiji temple(Shinagawa), Tokyo (Japan)</geogname>
+</controlaccess>
+
+<controlaccess><head>Contributors: </head>
+
+    <corpname encodinganalog="710" source="lcnaf">Freer Gallery of Art.</corpname>
+    <corpname encodinganalog="710" source="lcnaf">Homma Art Museum.</corpname>
+    <corpname encodinganalog="710" source="lcnaf">Honolulu Academy of Arts.</corpname>
+    <corpname encodinganalog="710" source="lcnaf">Kobe Shiritsu Hakubutsukan.</corpname>
+    <corpname encodinganalog="710" source="lcnaf">Kyoto Kokuritsu Hakubutsukan.</corpname>
+    <corpname encodinganalog="710" source="lcnaf">Richard L. Nelson Gallery.</corpname>
+    <corpname encodinganalog="710" source="lcnaf">University of Michigan.</corpname>
+    <corpname encodinganalog="710" source="lcnaf">Waseda Daigaku.</corpname>
+    <corpname encodinganalog="710" source="lcnaf">Yamagata Museum of Art.</corpname>
+</controlaccess>
+
+    <controlaccess><head>Genre Terms:</head>
+        <genreform>Photographs.</genreform>
+<genreform>Slides (photographs)</genreform>    
+</controlaccess>
+
+</controlaccess>
+
+
+<dsc type="combined">
+    <c01 level="series"><did><unittitle>Slides</unittitle></did>
+        <c02 level="file"><did><container type="box" label="Box">1</container><unittitle>Tales of Gyoki</unittitle></did></c02>
+        <c02 level="file"><did><container type="box" label="Box">2</container><unittitle>Sho collection</unittitle></did></c02>
+        <c02 level="file"><did><container type="box" label="Box">3</container><unittitle>Japanese artwork</unittitle></did></c02>
+        <c02 level="file"><did><container type="box" label="Box">4</container><unittitle>Japanese artwork</unittitle></did></c02>
+        <c02 level="file"><did><container type="box" label="Box">5</container><unittitle>Landscapes</unittitle></did></c02>
+        <c02 level="file"><did><container type="box" label="Box">6</container><unittitle>Landscapes</unittitle></did></c02>
+        <c02 level="file"><did><container type="box" label="Box">7</container><unittitle>Landscapes</unittitle></did></c02>
+        <c02 level="file"><did><container type="box" label="Box">8</container><unittitle>Landscapes</unittitle></did></c02>
+        <c02 level="file"><did><container type="box" label="Box">9</container><unittitle>Landscapes</unittitle></did></c02>
+        <c02 level="file"><did><container type="box" label="Box">10</container><unittitle>Landscapes</unittitle></did></c02></c01>
+    <c01 level="series"><did><unittitle>Lantern Slides</unittitle></did>
+        <c02 level="subseries"><did><unittitle>Architecture</unittitle></did>
+            <c03 level="file"><did><container type="box" label="Box">11</container><unittitle>Syria</unittitle></did></c03>
+            <c03 level="file"><did><container type="box" label="Box">12</container><unittitle>Russia</unittitle></did></c03>
+            <c03 level="file"><did><container type="box" label="Box">13</container><unittitle>Russia--Moscow</unittitle></did></c03>
+            <c03 level="file"><did><container type="box" label="Box">14</container><unittitle>Russia</unittitle></did></c03>
+            <c03 level="file"><did><container type="box" label="Box">15</container><unittitle>Russia--Rostorveliki-Zrenigorod</unittitle></did></c03>
+            <c03 level="file"><did><container type="box" label="Box">16</container><unittitle>Armenia</unittitle></did></c03></c02>
+        <c02 level="subseries"><did><unittitle>Sculpture and Painting</unittitle></did>
+            <c03 level="file"><did><container type="box" label="Box">17</container><unittitle>Russia</unittitle></did></c03></c02></c01>
+    <c01 level="series"><did><unittitle>Photographs</unittitle></did>
+        <c02 level="file"><did><container type="box" label="Envelope">1</container><unittitle>	Japanese Handscrolls</unittitle></did></c02></c01>
+    
+</dsc>
+        <descgrp type="add"> <relatedmaterial><p>A series of books by Kozo Sasaki can be found in Mirlyn.</p></relatedmaterial>
+            <bibliography>
+                <head>Bibliography</head>
+                <p> <title render="italic" href="http://www.meiji.ac.jp/cip/english/graduate/letters/faculty.html">Graduate School of Arts and Letters Faculty,</title> Meiji University, 2011, (accessed August 11, 2011).</p></bibliography>
+        </descgrp>
+
+</archdesc>
+
+</ead>
