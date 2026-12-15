@@ -45,6 +45,21 @@
 
   <dataDir>${solr.blacklight-core.data.dir:}</dataDir>
 
+  <!-- Indexing soft-commits after each EAD (see ead2_config.rb) so documents
+       are searchable right away. This hard commit runs on a timer to flush
+       them to disk; openSearcher=false keeps it cheap. In SolrCloud the
+       timed autoCommit needs the update log: without <updateLog> it fails
+       with a NullPointerException on every attempt. -->
+  <updateHandler class="solr.DirectUpdateHandler2">
+    <updateLog>
+      <str name="dir">${solr.ulog.dir:}</str>
+    </updateLog>
+    <autoCommit>
+      <maxTime>${solr.autoCommit.maxTime:60000}</maxTime>
+      <openSearcher>false</openSearcher>
+    </autoCommit>
+  </updateHandler>
+
   <requestDispatcher handleSelect="true" >
     <requestParsers enableRemoteStreaming="false" multipartUploadLimitInKB="2048" />
   </requestDispatcher>
@@ -412,7 +427,10 @@
       <str name="indexPath">suggester_infix_dir</str>
       <str name="highlight">false</str>
       <str name="suggestAnalyzerFieldType">text</str>
-      <str name="buildOnCommit">true</str>
+      <!-- Rebuilding on every commit re-reads the whole index once per EAD
+           during ingest. Build it with BuildSuggestJob / Solr::BuildSuggest
+           (suggest.build=true) after an ingest and on a schedule instead. -->
+      <str name="buildOnCommit">false</str>
       <str name="field">suggest</str>
     </lst>
   </searchComponent>
