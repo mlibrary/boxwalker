@@ -329,6 +329,11 @@ end
 
 to_field "components" do |record, accumulator, context|
   child_components = record.xpath("c|c01|c02|c03|c04|c05|c06|c07|c08|c09|c10|c11|c12")
+  # Leaf components have no children: skip building a child indexer, which
+  # re-reads and re-evaluates this whole config file on every call. Without
+  # this guard, mapping a large EAD spends most of its time reloading config.
+  next unless child_components.any?
+
   component_indexer = Traject::Indexer::NokogiriIndexer.new.tap do |i|
     i.settings do
       provide :parent, context

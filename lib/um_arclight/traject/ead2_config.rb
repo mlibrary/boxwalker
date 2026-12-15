@@ -59,6 +59,10 @@ settings do
   provide "title_normalizer", "Arclight::NormalizedTitle"
   provide "reader_class_name", "Arclight::Traject::NokogiriNamespacelessReader"
   provide "solr_writer.commit_on_close", "true"
+  # Soft commit: makes the new document searchable right away (the HTML/PDF
+  # packaging jobs look it up next) without a hard commit to disk per EAD.
+  # Durability comes from autoCommit in solrconfig.xml.
+  provide "solr_writer.commit_solr_update_args", { "softCommit" => "true" }
   provide "repository", ENV.fetch("REPOSITORY_ID", nil)
   provide "logger", Logger.new($stderr)
 end

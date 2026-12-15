@@ -18,8 +18,23 @@ RSpec.describe Solr::BuildSuggest do
   it 'requests the Solr suggester build endpoint' do
     expect { described_class.call }.not_to raise_error
     expect(Net::HTTP).to have_received(:start).with('solr.example.com', 8983)
-    expect(http).to have_received(:request_get).with('/solr/suggest', 'Accept' => 'application/json')
+    expect(http).to have_received(:request_get).with('/solr/suggest?suggest.build=true', 'Accept' => 'application/json')
     expect(response).to have_received(:value)
+  end
+
+  context 'when SOLR_URL carries basic auth credentials' do
+    before do
+      allow(ENV).to receive(:fetch).with('SOLR_URL', anything).and_return('http://solr-user:s%40cret@solr.example.com:8983/solr/')
+    end
+
+    it 'sends them as a Basic Authorization header' do
+      described_class.call
+      expect(http).to have_received(:request_get).with(
+        '/solr/suggest?suggest.build=true',
+        'Accept' => 'application/json',
+        'Authorization' => "Basic #{[ 'solr-user:s@cret' ].pack('m0')}"
+      )
+    end
   end
 
   context 'when Solr returns a non-2XX response' do
