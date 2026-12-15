@@ -150,6 +150,7 @@ end
 to_field "normalized_title_ssm" do |_record, accumulator, context|
   title = context.output_hash["title_ssm"]&.first
   date = context.output_hash["normalized_date_ssm"]&.first
+  date = date.empty? ? nil : date
   accumulator << settings["title_normalizer"].constantize.new(title, date).to_s
 end
 
