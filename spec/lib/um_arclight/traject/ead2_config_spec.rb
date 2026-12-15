@@ -87,6 +87,16 @@ RSpec.describe "um_arclight/traject/ead2_config.rb" do
         CompressedReader.new(file, {}).first
       end
       @record_with_no_unitdate = index_fixture(record: record, repository: "vrc")
+
+      fixture_path = Rails.root.join("spec/fixtures/bhl/umich-bhl-032.xml")
+      xml = File.read(fixture_path, encoding: "UTF-8")
+      xml = xml.sub(
+        "<unittitle>Women in Science and Engineering Program (University of Michigan) records</unittitle>",
+        '<unittitle>Women in Science and <emph render="italic">Engineering</emph> Program (University of Michigan) records</unittitle>'
+      )
+      record = CompressedReader.new(StringIO.new(xml), {}).first
+      @record_with_title_with_emphasis = index_fixture(record: record, repository: "bhl")
+      @record_with_title_with_emphasis = index_fixture(record: record, repository: "bhl")
     end
 
     # CompressedReader collapses whitespace in the XML string, but Nokogiri's .text
@@ -94,6 +104,10 @@ RSpec.describe "um_arclight/traject/ead2_config.rb" do
     # introduce adjacent spaces from both sides of the tag.
     it "maps title_ssm from archdesc/did/unittitle" do
       expect(result["title_ssm"].first).to match(/Women in.*Science.*and.*Engineering.*Program/)
+    end
+
+    it "maps title_ssm without unitdates when they are nested" do
+      expect(@record_with_nested_unitdates_and_bulk["title_ssm"].first).to eq("Amanda Easterday diary")
     end
 
     it "maps title_tesim from archdesc/did/unittitle" do
@@ -115,6 +129,12 @@ RSpec.describe "um_arclight/traject/ead2_config.rb" do
     it "maps normalized_title_ssm when bulk date(s) are present and unitdates are separate" do
       expect(@record_with_separate_unitdates_and_bulk["normalized_title_ssm"].first).to eq(
         "Gargoyle records, 1910-2018 (majority within 1993-1999)"
+      )
+    end
+
+    it "maps normalized_title_ssm when there is a needed child node (emphasis)" do
+      expect(@record_with_title_with_emphasis["normalized_title_ssm"].first).to eq(
+        "Women in Science and Engineering Program (University of Michigan) records, 1974-2023, undated"
       )
     end
 
@@ -399,14 +419,7 @@ RSpec.describe "um_arclight/traject/ead2_config.rb" do
         </ead>
       EAD
       record = CompressedReader.new(StringIO.new(xml), {}).first
-      indexer = Traject::Indexer::NokogiriIndexer.new.tap do |i|
-        i.settings do
-          provide "repository", "bhl"
-          provide "writer_class_name", "Traject::ArrayWriter"
-        end
-        i.load_config_file(Rails.root.join("lib/um_arclight/traject/ead2_config.rb"))
-      end
-      @dual_result = indexer.map_record(record)
+      @dual_result = index_fixture(record: record, repository: "bhl")
     end
 
     let(:dual_result) { @dual_result }
@@ -558,14 +571,7 @@ RSpec.describe "um_arclight/traject/ead2_config.rb" do
       record = File.open(fixture_path, "r:UTF-8:UTF-8") do |file|
         CompressedReader.new(file, {}).first
       end
-      indexer = Traject::Indexer::NokogiriIndexer.new.tap do |i|
-        i.settings do
-          provide "repository", "scrc"
-          provide "writer_class_name", "Traject::ArrayWriter"
-        end
-        i.load_config_file(Rails.root.join("lib/um_arclight/traject/ead2_config.rb"))
-      end
-      @searchable_result = indexer.map_record(record)
+      @searchable_result = index_fixture(record: record, repository: "scrc")
     end
 
     let(:searchable_result) { @searchable_result }

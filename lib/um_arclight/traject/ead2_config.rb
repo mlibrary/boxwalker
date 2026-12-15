@@ -100,11 +100,15 @@ end
 
 to_field "title_filing_ssi", extract_xpath('/ead/eadheader/filedesc/titlestmt/titleproper[@type="filing"]')
 # UM customization: Only include text nodes within unittitle (excluding possible unitdates)
-to_field "title_ssm", extract_xpath("/ead/archdesc/did/unittitle/text()", to_text: false) do |_record, accumulator|
-  accumulator.map! { |n| n.to_s.strip }
+to_field "title_ssm", extract_xpath("/ead/archdesc/did/unittitle", to_text: false) do |_record, accumulator|
+  accumulator.map! do |n|
+    title = n.dup
+    title.xpath(".//unitdate").remove
+    title.text.strip
+  end
 end
-to_field "title_tesim", extract_xpath("/ead/archdesc/did/unittitle/text()", to_text: false) do |_record, accumulator|
-  accumulator.map! { |n| n.to_s.strip }
+to_field "title_tesim" do |_record, accumulator, context|
+  accumulator.concat context.output_hash.fetch("title_ssm", [])
 end
 to_field "ead_ssi", extract_xpath("/ead/eadheader/eadid")
 
