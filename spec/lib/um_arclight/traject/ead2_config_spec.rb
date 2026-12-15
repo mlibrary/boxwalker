@@ -5,7 +5,7 @@ require "traject"
 require "traject/nokogiri_reader"
 
 
-def index_fixture(xml:, repository:)
+def index_fixture(record:, repository:)
   indexer = Traject::Indexer::NokogiriIndexer.new.tap do |i|
     i.settings do
       provide "repository", repository
@@ -13,7 +13,7 @@ def index_fixture(xml:, repository:)
     end
     i.load_config_file(Rails.root.join("lib/um_arclight/traject/ead2_config.rb"))
   end
-  indexer.map_record(xml)
+  indexer.map_record(record)
 end
 
 RSpec.describe "um_arclight/traject/ead2_config.rb" do
@@ -22,7 +22,7 @@ RSpec.describe "um_arclight/traject/ead2_config.rb" do
     record = File.open(fixture_path, "r:UTF-8:UTF-8") do |file|
       CompressedReader.new(file, {}).first
     end
-    @result = index_fixture(xml: record, repository: "bhl")
+    @result = index_fixture(record: record, repository: "bhl")
   end
 
   let(:result) { @result }
@@ -74,19 +74,19 @@ RSpec.describe "um_arclight/traject/ead2_config.rb" do
       record = File.open(fixture_path, "r:UTF-8:UTF-8") do |file|
         CompressedReader.new(file, {}).first
       end
-      @record_with_nested_unitdates_and_bulk = index_fixture(xml: record, repository: "clements")
+      @record_with_nested_unitdates_and_bulk = index_fixture(record: record, repository: "clements")
 
       fixture_path = Rails.root.join("spec/fixtures/bhl/umich-bhl-0737.xml")
       record = File.open(fixture_path, "r:UTF-8:UTF-8") do |file|
         CompressedReader.new(file, {}).first
       end
-      @record_with_separate_unitdates_and_bulk = index_fixture(xml: record, repository: "bhl")
+      @record_with_separate_unitdates_and_bulk = index_fixture(record: record, repository: "bhl")
 
       fixture_path = Rails.root.join("spec/fixtures/vrc/umich-vrc-koz.xml")
       record = File.open(fixture_path, "r:UTF-8:UTF-8") do |file|
         CompressedReader.new(file, {}).first
       end
-      @record_with_no_unitdate = index_fixture(xml: record, repository: "vrc")
+      @record_with_no_unitdate = index_fixture(record: record, repository: "vrc")
     end
 
     # CompressedReader collapses whitespace in the XML string, but Nokogiri's .text
@@ -148,7 +148,7 @@ RSpec.describe "um_arclight/traject/ead2_config.rb" do
       record = File.open(fixture_path, "r:UTF-8:UTF-8") do |file|
         CompressedReader.new(file, {}).first
       end
-      @record_with_separate_unitdates_and_bulk = index_fixture(xml: record, repository: "bhl")
+      @record_with_separate_unitdates_and_bulk = index_fixture(record: record, repository: "bhl")
     end
 
     it "maps unitdate_inclusive_ssm with direct <did> children" do
@@ -343,7 +343,7 @@ RSpec.describe "um_arclight/traject/ead2_config.rb" do
         target + "<userestrict><p>Component-specific use and permissions statement.</p></userestrict>"
       )
       record = CompressedReader.new(StringIO.new(xml), {}).first
-      @injected_result = index_fixture(xml: record, repository: "bhl")
+      @injected_result = index_fixture(record: record, repository: "bhl")
     end
 
     subject(:component) do
@@ -473,7 +473,7 @@ RSpec.describe "um_arclight/traject/ead2_config.rb" do
       record = File.open(fixture_path, "r:UTF-8:UTF-8") do |file|
         CompressedReader.new(file, {}).first
       end
-      @scrc_result = index_fixture(xml: record, repository: "scrc")
+      @scrc_result = index_fixture(record: record, repository: "scrc")
     end
 
     let(:scrc_result) { @scrc_result }
