@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 module UmArclight
   class NormalizedDate
     def initialize(inclusive, bulk, other)
@@ -7,15 +9,18 @@ module UmArclight
     end
 
     def to_s
-      normalized_date = ""
+      date_fragments = []
       if !@inclusive.nil?
-        normalized_date += @inclusive.map { |d| d.strip }.join(", ")
-      end
-      if !@bulk.nil?
-        normalized_date += " (majority within " + @bulk.map { |d| d.strip }.join(", ") + ")"
+        date_fragments += @inclusive
       end
       if !@other.nil?
-        normalized_date += ", " + @other.map { |d| d.strip }.join(", ")
+        date_fragments += @other
+      end
+      normalized_date = date_fragments.map(&:strip).join(", ")
+
+      if !@bulk.nil?
+        bulk_date_fragment = "(majority within " + @bulk.map(&:strip).join(", ") + ")"
+        normalized_date = !normalized_date.empty? ? [normalized_date, bulk_date_fragment].join(" ") : bulk_date_fragment
       end
       normalized_date
     end
