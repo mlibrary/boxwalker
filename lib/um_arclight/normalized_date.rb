@@ -20,7 +20,7 @@ module UmArclight
 
       if !@bulk.nil?
         bulk_date_fragment = "(majority within " + @bulk.map(&:strip).join(", ") + ")"
-        normalized_date = !normalized_date.empty? ? [normalized_date, bulk_date_fragment].join(" ") : bulk_date_fragment
+        normalized_date = !normalized_date.empty? ? [ normalized_date, bulk_date_fragment ].join(" ") : bulk_date_fragment
       end
       normalized_date
     end
