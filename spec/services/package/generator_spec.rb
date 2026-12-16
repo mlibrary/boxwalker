@@ -72,6 +72,46 @@ RSpec.describe Package::Generator do
     end
     expect(doc.css('#toc .al-toggle-view-children')).to be_empty
   end
+
+  describe '#generate_pdf' do
+    def local_html_filename
+      generator.send(:generate_local_html_filename)
+    end
+
+    context 'when PDF rendering succeeds' do
+      before do
+        allow(Open3).to receive(:capture2e) do
+          [ '', instance_double(Process::Status, success?: true) ]
+        end
+      end
+
+      it 'removes the intermediate local html working file used to render the PDF' do
+        generator.generate_html
+        expect(File).to exist(local_html_filename)
+
+        generator.generate_pdf
+
+        expect(File).not_to exist(local_html_filename)
+      end
+    end
+
+    context 'when PDF rendering fails' do
+      before do
+        allow(Open3).to receive(:capture2e) do
+          [ 'wkhtmltopdf error', instance_double(Process::Status, success?: false) ]
+        end
+      end
+
+      it 'still removes the intermediate local html working file' do
+        generator.generate_html
+        expect(File).to exist(local_html_filename)
+
+        expect { generator.generate_pdf }.to raise_error(Boxwalker::GenerateError)
+
+        expect(File).not_to exist(local_html_filename)
+      end
+    end
+  end
 end
 
 def mock_get(url) # rubocop:disable Metrics/MethodLength

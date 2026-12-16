@@ -173,6 +173,11 @@ module Package
 
         Rails.logger.info("UM-Arclight generate package: #{collection.id} : PDF render (in #{elapsed_time.round(3)} secs).")
       end
+    ensure
+      # local_html_filename is a working copy only needed up through this PDF render step
+      # (whether it succeeds or fails); leaving it behind leaks disk space in pdf/tmp/<repo>/
+      # across every document ever packaged, since nothing else ever cleans it up.
+      FileUtils.rm_f(local_html_filename) if local_html_filename
     end
 
     private
