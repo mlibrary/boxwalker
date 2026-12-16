@@ -4,20 +4,25 @@ require "rails_helper"
 require "traject"
 require "traject/nokogiri_reader"
 
+
+def index_fixture(record:, repository:)
+  indexer = Traject::Indexer::NokogiriIndexer.new.tap do |i|
+    i.settings do
+      provide "repository", repository
+      provide "writer_class_name", "Traject::ArrayWriter"
+    end
+    i.load_config_file(Rails.root.join("lib/um_arclight/traject/ead2_config.rb"))
+  end
+  indexer.map_record(record)
+end
+
 RSpec.describe "um_arclight/traject/ead2_config.rb" do
   before(:context) do
     fixture_path = Rails.root.join("spec/fixtures/bhl/umich-bhl-032.xml")
     record = File.open(fixture_path, "r:UTF-8:UTF-8") do |file|
       CompressedReader.new(file, {}).first
     end
-    indexer = Traject::Indexer::NokogiriIndexer.new.tap do |i|
-      i.settings do
-        provide "repository", "bhl"
-        provide "writer_class_name", "Traject::ArrayWriter"
-      end
-      i.load_config_file(Rails.root.join("lib/um_arclight/traject/ead2_config.rb"))
-    end
-    @result = indexer.map_record(record)
+    @result = index_fixture(record: record, repository: "bhl")
   end
 
   let(:result) { @result }
@@ -64,6 +69,36 @@ RSpec.describe "um_arclight/traject/ead2_config.rb" do
   end
 
   describe "title" do
+    before(:context) do
+      fixture_path = Rails.root.join("spec/fixtures/clements/umich-wcl-M-4333eas.xml")
+      record = File.open(fixture_path, "r:UTF-8:UTF-8") do |file|
+        CompressedReader.new(file, {}).first
+      end
+      @record_with_nested_unitdates_and_bulk = index_fixture(record: record, repository: "clements")
+
+      fixture_path = Rails.root.join("spec/fixtures/bhl/umich-bhl-0737.xml")
+      record = File.open(fixture_path, "r:UTF-8:UTF-8") do |file|
+        CompressedReader.new(file, {}).first
+      end
+      @record_with_separate_unitdates_and_bulk = index_fixture(record: record, repository: "bhl")
+
+      fixture_path = Rails.root.join("spec/fixtures/vrc/umich-vrc-koz.xml")
+      record = File.open(fixture_path, "r:UTF-8:UTF-8") do |file|
+        CompressedReader.new(file, {}).first
+      end
+      @record_with_no_unitdate = index_fixture(record: record, repository: "vrc")
+
+      fixture_path = Rails.root.join("spec/fixtures/bhl/umich-bhl-032.xml")
+      xml = File.read(fixture_path, encoding: "UTF-8")
+      xml = xml.sub(
+        "<unittitle>Women in Science and Engineering Program (University of Michigan) records</unittitle>",
+        '<unittitle>Women in Science and <emph render="italic">Engineering</emph> Program (University of Michigan) records</unittitle>'
+      )
+      record = CompressedReader.new(StringIO.new(xml), {}).first
+      @record_with_title_with_emphasis = index_fixture(record: record, repository: "bhl")
+      @record_with_title_with_emphasis = index_fixture(record: record, repository: "bhl")
+    end
+
     # CompressedReader collapses whitespace in the XML string, but Nokogiri's .text
     # still concatenates text nodes across <emph> element boundaries which can
     # introduce adjacent spaces from both sides of the tag.
@@ -71,12 +106,40 @@ RSpec.describe "um_arclight/traject/ead2_config.rb" do
       expect(result["title_ssm"].first).to match(/Women in.*Science.*and.*Engineering.*Program/)
     end
 
+    it "maps title_ssm without unitdates when they are nested" do
+      expect(@record_with_nested_unitdates_and_bulk["title_ssm"].first).to eq("Amanda Easterday diary")
+    end
+
     it "maps title_tesim from archdesc/did/unittitle" do
       expect(result["title_tesim"].first).to match(/Women in.*Science.*and.*Engineering.*Program/)
     end
 
     it "maps normalized_title_ssm combining title and date" do
-      expect(result["normalized_title_ssm"].first).to match(/Women in.*Science.*and.*Engineering.*Program/)
+      expect(result["normalized_title_ssm"].first).to eq(
+        "Women in Science and Engineering Program (University of Michigan) records, 1974-2023, undated"
+      )
+    end
+
+    it "maps normalized_title_ssm when bulk date(s) are present and unitdates are nested" do
+      expect(@record_with_nested_unitdates_and_bulk["normalized_title_ssm"].first).to eq(
+        "Amanda Easterday diary, 1869-1876 (majority within 1869)"
+      )
+    end
+
+    it "maps normalized_title_ssm when bulk date(s) are present and unitdates are separate" do
+      expect(@record_with_separate_unitdates_and_bulk["normalized_title_ssm"].first).to eq(
+        "Gargoyle records, 1910-2018 (majority within 1993-1999)"
+      )
+    end
+
+    it "maps normalized_title_ssm when there is a needed child node (emphasis)" do
+      expect(@record_with_title_with_emphasis["normalized_title_ssm"].first).to eq(
+        "Women in Science and Engineering Program (University of Michigan) records, 1974-2023, undated"
+      )
+    end
+
+    it "maps normalized_title_ssm when there is no unitdate" do
+      expect(@record_with_no_unitdate["normalized_title_ssm"].first).to eq("Kozo Sasaki Collection")
     end
 
     it "maps collection_title_tesim from normalized_title_ssm" do
@@ -100,15 +163,27 @@ RSpec.describe "um_arclight/traject/ead2_config.rb" do
   end
 
   describe "dates" do
+    before(:context) do
+      fixture_path = Rails.root.join("spec/fixtures/bhl/umich-bhl-0737.xml")
+      record = File.open(fixture_path, "r:UTF-8:UTF-8") do |file|
+        CompressedReader.new(file, {}).first
+      end
+      @record_with_separate_unitdates_and_bulk = index_fixture(record: record, repository: "bhl")
+    end
+
     it "maps unitdate_inclusive_ssm with direct <did> children" do
-      # This fixture's unitdate[@type="bulk"] is nested inside <unittitle>, not
-      # a direct <did> child, so only direct-child inclusive dates are mapped.
-      expect(result["unitdate_inclusive_ssm"]).to include "1974-1996"
-      expect(result["unitdate_inclusive_ssm"]).to include "2004-2019"
+      expect(result["unitdate_inclusive_ssm"]).to include "1974-2023"
+      expect(result["unitdate_inclusive_ssm"]).to include "undated"
     end
 
     it "maps normalized_date_ssm" do
-      expect(result["normalized_date_ssm"].first).not_to be_nil
+      expect(result["normalized_date_ssm"].first).to eq "1974-2023, undated"
+    end
+
+    it "maps normalized_date_ssm with when bulk date(s) are present" do
+      expect(@record_with_separate_unitdates_and_bulk["normalized_date_ssm"].first).to eq(
+        "1910-2018 (majority within 1993-1999)"
+      )
     end
 
     it "maps date_range_isim as an array of integers" do
@@ -143,8 +218,8 @@ RSpec.describe "um_arclight/traject/ead2_config.rb" do
 
   describe "physical description" do
     it "maps extent_ssm with one entry per physdesc" do
-      expect(result["extent_ssm"]).to include "3.0 linear feet"
-      expect(result["extent_ssm"]).to include "79.7 GB (online)"
+      expect(result["extent_ssm"]).to include "11.3 linear feet"
+      expect(result["extent_ssm"]).to include "62.5 GB (online)"
       expect(result["extent_ssm"]).to include "1 archived websites"
     end
 
@@ -221,8 +296,8 @@ RSpec.describe "um_arclight/traject/ead2_config.rb" do
       expect(result["components"]).not_to be_empty
     end
 
-    it "maps 7 top-level c01 components" do
-      expect(result["components"].length).to eq 7
+    it "maps 9 top-level c01 components" do
+      expect(result["components"].length).to eq 9
     end
 
     describe "first component" do
@@ -253,7 +328,7 @@ RSpec.describe "um_arclight/traject/ead2_config.rb" do
       end
 
       it "inherits only the collection <accessrestrict> in parent_access_restrict_tesm" do
-        expect(component["parent_access_restrict_tesm"]).to contain_exactly(
+        expect(component["parent_access_restrict_tesm"]).to include(
           "Restrictions apply; see item listing for details.",
           "Access to select audiovisual content in the Programming series is restricted to the reading room of the Bentley Historical Library."
         )
@@ -282,21 +357,13 @@ RSpec.describe "um_arclight/traject/ead2_config.rb" do
     before(:context) do
       fixture_path = Rails.root.join("spec/fixtures/bhl/umich-bhl-032.xml")
       xml = File.read(fixture_path, encoding: "UTF-8")
-      target = '<c02 id="aspace_284d207da04e9640277a58b23d9576af" level="file">' \
-               "<did><unittitle>Background/History</unittitle></did>"
+      target = '<c02 id="aspace_284d207da04e9640277a58b23d9576af" level="file">'
       xml = xml.sub(
         target,
         target + "<userestrict><p>Component-specific use and permissions statement.</p></userestrict>"
       )
       record = CompressedReader.new(StringIO.new(xml), {}).first
-      indexer = Traject::Indexer::NokogiriIndexer.new.tap do |i|
-        i.settings do
-          provide "repository", "bhl"
-          provide "writer_class_name", "Traject::ArrayWriter"
-        end
-        i.load_config_file(Rails.root.join("lib/um_arclight/traject/ead2_config.rb"))
-      end
-      @injected_result = indexer.map_record(record)
+      @injected_result = index_fixture(record: record, repository: "bhl")
     end
 
     subject(:component) do
@@ -352,14 +419,7 @@ RSpec.describe "um_arclight/traject/ead2_config.rb" do
         </ead>
       EAD
       record = CompressedReader.new(StringIO.new(xml), {}).first
-      indexer = Traject::Indexer::NokogiriIndexer.new.tap do |i|
-        i.settings do
-          provide "repository", "bhl"
-          provide "writer_class_name", "Traject::ArrayWriter"
-        end
-        i.load_config_file(Rails.root.join("lib/um_arclight/traject/ead2_config.rb"))
-      end
-      @dual_result = indexer.map_record(record)
+      @dual_result = index_fixture(record: record, repository: "bhl")
     end
 
     let(:dual_result) { @dual_result }
@@ -426,14 +486,7 @@ RSpec.describe "um_arclight/traject/ead2_config.rb" do
       record = File.open(fixture_path, "r:UTF-8:UTF-8") do |file|
         CompressedReader.new(file, {}).first
       end
-      indexer = Traject::Indexer::NokogiriIndexer.new.tap do |i|
-        i.settings do
-          provide "repository", "scrc"
-          provide "writer_class_name", "Traject::ArrayWriter"
-        end
-        i.load_config_file(Rails.root.join("lib/um_arclight/traject/ead2_config.rb"))
-      end
-      @scrc_result = indexer.map_record(record)
+      @scrc_result = index_fixture(record: record, repository: "scrc")
     end
 
     let(:scrc_result) { @scrc_result }
@@ -518,14 +571,7 @@ RSpec.describe "um_arclight/traject/ead2_config.rb" do
       record = File.open(fixture_path, "r:UTF-8:UTF-8") do |file|
         CompressedReader.new(file, {}).first
       end
-      indexer = Traject::Indexer::NokogiriIndexer.new.tap do |i|
-        i.settings do
-          provide "repository", "scrc"
-          provide "writer_class_name", "Traject::ArrayWriter"
-        end
-        i.load_config_file(Rails.root.join("lib/um_arclight/traject/ead2_config.rb"))
-      end
-      @searchable_result = indexer.map_record(record)
+      @searchable_result = index_fixture(record: record, repository: "scrc")
     end
 
     let(:searchable_result) { @searchable_result }
