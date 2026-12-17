@@ -61,15 +61,17 @@ Blacklight's `filter_search_state_fields` is enabled: any new query-string param
 
 `FindingAid::ArchiveVerifier` (`app/services/finding_aid/archive_verifier.rb`) reads
 `FINDING_AID_DATA/verify_eads.json` and determines which eadids are missing their archived
-`xml/{repo_id}/{ead_id}.xml` or `pdf/{repo_id}/{ead_id}.pdf`. It's the shared backbone for four rake tasks:
+`xml/{repo_id}/{ead_id}.xml`, `pdf/{repo_id}/{ead_id}.pdf`, or `pdf/{repo_id}/{ead_id}.html`. It's the shared
+backbone for five rake tasks:
 
 - `rake boxwalker:verify_eads` scans `FINDING_AID_DATA/ead/{repo_id}/*.xml`, normalizes each file's `<eadid>`
   (namespaces are stripped first, since some EAD files declare a default XML namespace that would otherwise
   prevent the `<eadid>` xpath from matching), and writes the full `eadid -> [repo_id/filename, ...]` map to
   `FINDING_AID_DATA/verify_eads.json`. It also flags eadids shared by more than one file, and eadids matching a
   `REDIRECT_MAP` (`config/redirect_map.rb`) source key (i.e. files still using an old, since-redirected id).
-- `rake boxwalker:verify_xmls` / `verify_pdfs` report (and `exit 1` on) any eadid backed by exactly one source
-  file that's missing its archived XML or PDF. Duplicate-key eadids are skipped — they have no single
+- `rake boxwalker:verify_xmls` / `verify_pdfs` / `verify_htmls` report (and `exit 1` on) any eadid backed by
+  exactly one source file that's missing its archived XML, PDF, or HTML (the HTML lives alongside the PDF in
+  `pdf/{repo_id}/`). Duplicate-key eadids are skipped — they have no single
   unambiguous archive location to check.
 - `rake boxwalker:reingest` regenerates `verify_eads.json`, then calls `arclight:ingest_file` for the union of
   eadids missing an archived XML or PDF (each reingested at most once, even if missing both); per-eadid
