@@ -111,6 +111,29 @@ RSpec.describe FindingAid::ArchiveVerifier do
     end
   end
 
+  describe '#missing_htmls' do
+    before do
+      write_eadid_map(
+        'umich-scl-has-html' => [ 'scrc/has_html.xml' ],
+        'umich-scl-missing-html' => [ 'scrc/missing_html.xml' ],
+        'umich-scl-duplicate' => [ 'scrc/dup1.xml', 'scrc/dup2.xml' ]
+      )
+      FileUtils.mkdir_p(File.join(data_dir, 'pdf', 'scrc'))
+      FileUtils.touch(File.join(data_dir, 'pdf', 'scrc', 'umich-scl-has-html.html'))
+      FileUtils.touch(File.join(data_dir, 'pdf', 'scrc', 'umich-scl-missing-html.pdf'))
+    end
+
+    it 'returns single-file eadids missing their archived pdf/<slug>/<eadid>.html' do
+      expect(described_class.new(data_dir: data_dir).missing_htmls).to eq(
+        'umich-scl-missing-html' => [ 'scrc/missing_html.xml' ]
+      )
+    end
+
+    it 'excludes duplicate-key eadids even when no archive exists for them' do
+      expect(described_class.new(data_dir: data_dir).missing_htmls).not_to have_key('umich-scl-duplicate')
+    end
+  end
+
   context 'when no eadid is missing an archive' do
     before do
       write_eadid_map('umich-scl-complete' => [ 'scrc/complete.xml' ])
@@ -118,12 +141,14 @@ RSpec.describe FindingAid::ArchiveVerifier do
       FileUtils.mkdir_p(File.join(data_dir, 'pdf', 'scrc'))
       FileUtils.touch(File.join(data_dir, 'xml', 'scrc', 'umich-scl-complete.xml'))
       FileUtils.touch(File.join(data_dir, 'pdf', 'scrc', 'umich-scl-complete.pdf'))
+      FileUtils.touch(File.join(data_dir, 'pdf', 'scrc', 'umich-scl-complete.html'))
     end
 
-    it 'returns empty hashes for missing_xmls and missing_pdfs' do
+    it 'returns empty hashes for missing_xmls, missing_pdfs, and missing_htmls' do
       verifier = described_class.new(data_dir: data_dir)
       expect(verifier.missing_xmls).to eq({})
       expect(verifier.missing_pdfs).to eq({})
+      expect(verifier.missing_htmls).to eq({})
     end
   end
 end

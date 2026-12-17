@@ -5,7 +5,8 @@ require "json"
 module FindingAid
   # Reads data/verify_eads.json (produced by `rake boxwalker:verify_eads`) and determines
   # which eadids -- among those backed by exactly one source file -- are missing their
-  # archived xml/<slug>/<eadid>.xml or pdf/<slug>/<eadid>.pdf under FINDING_AID_DATA.
+  # archived xml/<slug>/<eadid>.xml, pdf/<slug>/<eadid>.pdf, or pdf/<slug>/<eadid>.html
+  # under FINDING_AID_DATA.
   #
   # Duplicate-key eadids (more than one source file) are excluded since they have no
   # single unambiguous archive location to check.
@@ -35,6 +36,11 @@ module FindingAid
     # eadid => [ "slug/filename.xml" ] for single-file entries missing pdf/<slug>/<eadid>.pdf
     def missing_pdfs
       missing_archives("pdf", "pdf")
+    end
+
+    # eadid => [ "slug/filename.xml" ] for single-file entries missing pdf/<slug>/<eadid>.html
+    def missing_htmls
+      missing_archives("pdf", "html")
     end
 
     private
