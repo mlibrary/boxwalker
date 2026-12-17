@@ -225,6 +225,10 @@ mark, .mark {
   padding-bottom: 2rem;
 }
 
+.reasonable-height {
+  min-height: 50vh;
+}
+
 /* Accessibility */
 
 :focus-visible {
