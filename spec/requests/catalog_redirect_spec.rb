@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "rails_helper"
+require_relative "../../config/redirect_map"
 
 RSpec.describe "Catalog redirects", type: :request do
   it "permanently redirects a former id to its final current id" do
