@@ -8,7 +8,7 @@ RSpec.describe UmOddMetadataFieldComponent, type: :component do
   it "renders the field without a heading" do
     document = SolrDocument.new(
       "id" => "x",
-      "odd_html_tesm" => ["<p>Some content</p>"]
+      "odd_html_tesm" => [ "<p>Some content</p>" ]
     )
     presenter = Blacklight::FieldPresenter.new(
       vc_test_controller.view_context,
@@ -29,8 +29,8 @@ RSpec.describe UmOddMetadataFieldComponent, type: :component do
   it "renders with a heading" do
     document = SolrDocument.new(
       "id" => "x",
-      "odd_html_tesm" => ["<p>Some content</p>"],
-      "odd_heading_ssm" => ["Some heading"]
+      "odd_html_tesm" => [ "<p>Some content</p>" ],
+      "odd_heading_ssm" => [ "Some heading" ]
     )
     presenter = Blacklight::FieldPresenter.new(
       vc_test_controller.view_context,
