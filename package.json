@@ -1,6 +1,7 @@
 {
   "name": "app",
   "private": "true",
+  "packageManager": "yarn@1.22.22",
   "dependencies": {
     "@popperjs/core": "^2.11.8",
     "arclight": "^1",
