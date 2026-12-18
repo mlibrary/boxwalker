@@ -169,19 +169,19 @@ end
 to_field "subarea_sim" do |record, accumulator, _context|
   subarea = record.xpath("/ead/archdesc/did/repository/descendant::subarea")&.text&.strip
   subarea = case subarea
-  when /^subarea3$/i
+  when /\Asubarea3\z/i
     "Screen Arts Mavericks and Makers"
-  when /^JBLCA$/i
+  when /\AJBLCA\z/i
     "Janice Bluestein Longone Culinary Archive"
-  when /^Labadie$/i
+  when /\ALabadie\z/i
     "Joseph A. Labadie Collection"
-  when /^William\s(L\.\s)?Clements Library.?$/i
+  when /\AWilliam\s(L\.\s)?Clements Library.?\z/i
     nil
-  when /^Clarke Historical Library$/i
+  when /\AClarke Historical Library\z/i
     nil
-  when /^Archives of Michigan$/i
+  when /\AArchives of Michigan\z/i
     nil
-  when /^\s*$/i
+  when /\A\z/i
     nil
   else
     subarea

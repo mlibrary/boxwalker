@@ -279,6 +279,17 @@ RSpec.describe "um_arclight/traject/ead2_config.rb" do
       expect(result["subarea_sim"]).to be_nil
     end
 
+    it "maps a string with only whitespace to nil" do
+      xml = create_minimal_doc_with_subarea(
+        eadid: "umich-scl-something",
+        unittitle: "Something from SCRC",
+        subarea: "    \n"
+      )
+      record = CompressedReader.new(StringIO.new(xml), {}).first
+      result = index_fixture(record: record, repository: "scrc")
+      expect(result["subarea_sim"]).to be_nil
+    end
+
     it "maps another value directly" do
       xml = create_minimal_doc_with_subarea(
         eadid: "umich-scl-something",
