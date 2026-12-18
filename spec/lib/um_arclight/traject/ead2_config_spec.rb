@@ -202,6 +202,119 @@ RSpec.describe "um_arclight/traject/ead2_config.rb" do
     end
   end
 
+  def create_minimal_doc_with_subarea(eadid:, unittitle:, subarea:)
+    <<~EAD
+      <ead>
+        <eadheader><eadid>#{eadid}</eadid></eadheader>
+        <archdesc level="collection">
+          <did>
+            <unittitle>#{unittitle}</unittitle>
+            <repository>
+              <subarea>#{subarea}</subarea>
+            </repository>
+          </did>
+        </archdesc>
+      </ead>
+    EAD
+  end
+
+  describe "subarea" do
+    before(:context) do
+      fixture_path = Rails.root.join("spec/fixtures/scrc/umich-scl-bluestein.xml")
+      record = File.open(fixture_path, "r:UTF-8:UTF-8") do |file|
+        CompressedReader.new(file, {}).first
+      end
+      @record_with_subarea = index_fixture(record: record, repository: "scrc")
+    end
+
+    it "maps subarea3 to proper subarea" do
+      xml = create_minimal_doc_with_subarea(
+        eadid: "umich-scl-something", unittitle: "Something about Mavericks", subarea: "subarea3"
+      )
+      record = CompressedReader.new(StringIO.new(xml), {}).first
+      result = index_fixture(record: record, repository: "scrc")
+      expect(result["subarea_sim"]).to include("Screen Arts Mavericks and Makers")
+    end
+
+    it "maps JBLCA to proper subarea" do
+      xml = create_minimal_doc_with_subarea(
+        eadid: "umich-scl-something", unittitle: "Something about cuisine", subarea: "JBLCA"
+      )
+      record = CompressedReader.new(StringIO.new(xml), {}).first
+      result = index_fixture(record: record, repository: "scrc")
+      expect(result["subarea_sim"]).to include("Janice Bluestein Longone Culinary Archive")
+    end
+
+    it "maps Labadie to proper subarea" do
+      xml = create_minimal_doc_with_subarea(
+        eadid: "umich-scl-something", unittitle: "Something about Labadie", subarea: "Labadie"
+      )
+      record = CompressedReader.new(StringIO.new(xml), {}).first
+      result = index_fixture(record: record, repository: "scrc")
+      expect(result["subarea_sim"]).to include("Joseph A. Labadie Collection")
+    end
+
+    it "maps Clements to nil" do
+      xml = create_minimal_doc_with_subarea(
+        eadid: "umich-wcl-something",
+        unittitle: "Something from Clements",
+        subarea: "William Clements Library"
+      )
+      record = CompressedReader.new(StringIO.new(xml), {}).first
+      result = index_fixture(record: record, repository: "clements")
+      expect(result["subarea_sim"]).to be_nil
+    end
+
+    it "maps Clarke to nil" do
+      xml = create_minimal_doc_with_subarea(
+        eadid: "umich-clarke-something",
+        unittitle: "Something from Clarke",
+        subarea: "Clarke Historical Library"
+      )
+      record = CompressedReader.new(StringIO.new(xml), {}).first
+      result = index_fixture(record: record, repository: "clarke")
+      expect(result["subarea_sim"]).to be_nil
+    end
+
+    it "maps Archives of Michigan to nil" do
+      xml = create_minimal_doc_with_subarea(
+        eadid: "Mi-HC--something--something",
+        unittitle: "Something from Archives of Michigan",
+        subarea: "Archives of Michigan"
+      )
+      record = CompressedReader.new(StringIO.new(xml), {}).first
+      result = index_fixture(record: record, repository: "archivemi")
+      expect(result["subarea_sim"]).to be_nil
+    end
+
+    it "maps a string with only whitespace to nil" do
+      xml = create_minimal_doc_with_subarea(
+        eadid: "umich-scl-something",
+        unittitle: "Something from SCRC",
+        subarea: "    \n"
+      )
+      record = CompressedReader.new(StringIO.new(xml), {}).first
+      result = index_fixture(record: record, repository: "scrc")
+      expect(result["subarea_sim"]).to be_nil
+    end
+
+    it "maps another value directly" do
+      xml = create_minimal_doc_with_subarea(
+        eadid: "umich-scl-something",
+        unittitle: "Something from SCRC",
+        subarea: "A Unique Collecting Area"
+      )
+      record = CompressedReader.new(StringIO.new(xml), {}).first
+      result = index_fixture(record: record, repository: "scrc")
+      expect(result["subarea_sim"]).to include("A Unique Collecting Area")
+    end
+
+    it "shares the root's subarea_sim with components" do
+      expect(@record_with_subarea["components"].first["subarea_sim"]).to eq [ "Joseph A. Labadie Collection" ]
+    end
+
+  end
+
   describe "creator" do
     it "maps creator_ssm from origination" do
       expect(result["creator_ssm"].first).to include "University of Michigan"
@@ -318,6 +431,7 @@ RSpec.describe "um_arclight/traject/ead2_config.rb" do
       it "has repository_ssim from root" do
         expect(component["repository_ssim"]).to eq [ "University of Michigan Bentley Historical Library" ]
       end
+
 
       it "has component_level_isim of 1" do
         expect(component["component_level_isim"]).to eq [ 1 ]
