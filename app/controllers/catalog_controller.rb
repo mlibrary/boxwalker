@@ -164,7 +164,9 @@ class CatalogController < ApplicationController
                              }
                            }
     config.add_facet_field "repository", field: "repository_ssim", limit: 10
-    config.add_facet_field "collecting_area", field: "subarea_sim", label: "Collecting Area", limit: 10
+    config.add_facet_field(
+      "collecting_area", field: "subarea_sim", label: "Collecting Area", limit: 10, include_in_advanced_search: false
+    )
     config.add_facet_field "collection", field: "collection_ssim", limit: 10, include_in_advanced_search: false
     config.add_facet_field "creators", field: "creator_ssim", limit: 10, include_in_advanced_search: false
     config.add_facet_field "date_range", field: "date_range_isim", range: true
