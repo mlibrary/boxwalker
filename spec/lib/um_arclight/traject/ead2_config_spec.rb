@@ -219,6 +219,14 @@ RSpec.describe "um_arclight/traject/ead2_config.rb" do
   end
 
   describe "subarea" do
+    before(:context) do
+      fixture_path = Rails.root.join("spec/fixtures/scrc/umich-scl-bluestein.xml")
+      record = File.open(fixture_path, "r:UTF-8:UTF-8") do |file|
+        CompressedReader.new(file, {}).first
+      end
+      @record_with_subarea = index_fixture(record: record, repository: "scrc")
+    end
+
     it "maps subarea3 to proper subarea" do
       xml = create_minimal_doc_with_subarea(
         eadid: "umich-scl-something", unittitle: "Something about Mavericks", subarea: "subarea3"
@@ -300,6 +308,11 @@ RSpec.describe "um_arclight/traject/ead2_config.rb" do
       result = index_fixture(record: record, repository: "scrc")
       expect(result["subarea_sim"]).to include("A Unique Collecting Area")
     end
+
+    it "shares the root's subarea_sim with components" do
+      expect(@record_with_subarea["components"].first["subarea_sim"]).to eq [ "Joseph A. Labadie Collection" ]
+    end
+
   end
 
   describe "creator" do
@@ -401,14 +414,6 @@ RSpec.describe "um_arclight/traject/ead2_config.rb" do
     end
 
     describe "first component" do
-      before(:context) do
-        fixture_path = Rails.root.join("spec/fixtures/scrc/umich-scl-bluestein.xml")
-        record = File.open(fixture_path, "r:UTF-8:UTF-8") do |file|
-          CompressedReader.new(file, {}).first
-        end
-        @record_with_subarea = index_fixture(record: record, repository: "scrc")
-      end
-
       subject(:component) { result["components"].first }
 
       it "has an id built from root id and ref id" do
@@ -427,9 +432,6 @@ RSpec.describe "um_arclight/traject/ead2_config.rb" do
         expect(component["repository_ssim"]).to eq [ "University of Michigan Bentley Historical Library" ]
       end
 
-      it "has subarea_sim from root" do
-        expect(@record_with_subarea["components"].first["subarea_sim"]).to eq [ "Joseph A. Labadie Collection" ]
-      end
 
       it "has component_level_isim of 1" do
         expect(component["component_level_isim"]).to eq [ 1 ]
