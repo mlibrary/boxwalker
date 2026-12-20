@@ -78,6 +78,11 @@
   margin-top: 0.3rem;
 }
 
+/* Override Arclight's flex-basis: 25% so the <container> label (e.g. "Box 7") fits its text */
+#contents .al-document-container {
+  flex-basis: auto;
+}
+
 h3.document-title-heading {
   margin-top: 0.3rem;
 }

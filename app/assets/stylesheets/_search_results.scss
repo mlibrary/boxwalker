@@ -297,6 +297,16 @@ $bi-exclamation-triangle-fill: url("data:image/svg+xml,%3Csvg xmlns='http://www.
   margin: .15rem !important;
 }
 
+/* Extents can hold long <physfacet> text; let it wrap instead of overflowing the card */
+.al-document-extent.badge,
+.documents-list article.document .document-title-heading .al-document-extent.badge {
+  white-space: normal;
+  text-align: left;
+  line-height: 1.4;
+  max-width: 100%;
+  font-size: 0.75rem;
+}
+
 /* Increase abstract max-width from 45 to 60 */
 .al-grouped-results .al-document-abstract-or-scope, .al-document-abstract-or-scope, .documents-list article.document .al-document-abstract-or-scope {
   max-width: 60em;
