@@ -166,6 +166,11 @@ to_field "collection_ssim" do |_record, accumulator, _context|
   accumulator.concat settings[:root].output_hash["normalized_title_ssm"]
 end
 
+to_field "subarea_sim" do |_record, accumulator, _context|
+  subarea = settings[:root].output_hash["subarea_sim"]&.first
+  accumulator << subarea unless subarea.nil? || subarea.empty?
+end
+
 # This accumulates direct text from a physdesc, ignoring child elements handled elsewhere
 to_field "physdesc_tesim", extract_xpath("./did/physdesc", to_text: false) do |_record, accumulator|
   accumulator.map! do |element|
