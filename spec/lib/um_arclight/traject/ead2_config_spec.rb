@@ -258,7 +258,7 @@ RSpec.describe "um_arclight/traject/ead2_config.rb" do
       xml = create_minimal_doc_with_subarea(
         eadid: "umich-wcl-something",
         unittitle: "Something from Clements",
-        subarea: "William Clements Library"
+        subarea: "William L. Clements Library"
       )
       record = CompressedReader.new(StringIO.new(xml), {}).first
       result = index_fixture(record: record, repository: "clements")
