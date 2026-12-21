@@ -175,7 +175,7 @@ to_field "subarea_sim" do |record, accumulator, _context|
     "Janice Bluestein Longone Culinary Archive"
   when /\ALabadie\z/i
     "Joseph A. Labadie Collection"
-  when /\AWilliam\s(L\.\s)?Clements Library.?\z/i
+  when /\AWilliam\s(L\.\s)?Clements Library\.?\z/i
     nil
   when /\AClarke Historical Library\z/i
     nil
