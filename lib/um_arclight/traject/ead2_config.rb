@@ -165,6 +165,30 @@ to_field "collection_ssim" do |_record, accumulator, context|
   accumulator.concat context.output_hash.fetch("normalized_title_ssm", [])
 end
 
+# UM customization: Subarea
+to_field "subarea_sim" do |record, accumulator, _context|
+  subarea = record.xpath("/ead/archdesc/did/repository/descendant::subarea")&.text&.strip
+  subarea = case subarea
+  when /\Asubarea3\z/i
+    "Screen Arts Mavericks and Makers"
+  when /\AJBLCA\z/i
+    "Janice Bluestein Longone Culinary Archive"
+  when /\ALabadie\z/i
+    "Joseph A. Labadie Collection"
+  when /Clements/i
+    nil
+  when /\AClarke Historical Library\z/i
+    nil
+  when /\AArchives of Michigan\z/i
+    nil
+  when /\A\z/i
+    nil
+  else
+    subarea
+  end
+  accumulator << subarea unless subarea.nil? || subarea.empty?
+end
+
 to_field "repository_ssm" do |_record, accumulator, context|
   accumulator << context.clipboard[:repository]
 end
