@@ -312,7 +312,6 @@ RSpec.describe "um_arclight/traject/ead2_config.rb" do
     it "shares the root's subarea_sim with components" do
       expect(@record_with_subarea["components"].first["subarea_sim"]).to eq [ "Joseph A. Labadie Collection" ]
     end
-
   end
 
   describe "creator" do
