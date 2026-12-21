@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 module UmArclightHelper
+  include Blacklight::CatalogHelperBehavior
   # Shorthand to distinguish the homepage among other index presenter driven pages
   def homepage?
     current_page?(root_path) && request.query_parameters.empty?
@@ -90,5 +91,13 @@ module UmArclightHelper
     blacklight_config.component_fields.find do |key, field_config|
       SKIPPABLE_KEYS.exclude?(field_config.key) && document.fetch(field_config.field, nil).present?
     end || document.is_linkable?
+  end
+
+  # When Blacklight pluralizes "1 collections found," force the singular for a single result.
+  def page_entries_info(collection, entry_name: nil)
+    return super unless collection.total_count == 1
+
+    name = entry_name || collection.entry_name(count: 1).to_s
+    t("blacklight.search.pagination_info.single_item_found", entry_name: name.singularize).html_safe
   end
 end
