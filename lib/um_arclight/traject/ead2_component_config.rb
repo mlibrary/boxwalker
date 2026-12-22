@@ -105,9 +105,27 @@ to_field "id" do |_record, accumulator, context|
 end
 
 to_field "title_filing_ssi", extract_xpath("./did/unittitle"), first_only
-to_field "title_ssm", extract_xpath("./did/unittitle")
-to_field "title_tesim", extract_xpath("./did/unittitle")
 
+
+# NOTE: Some unittitles include extra commas and the word bulk so that it reads well when elements
+# are stripped out. This method removes those (for now) since we do not want them to be part of the title.
+def remove_bulk_text(value)
+  value.split(",").map(&:strip).filter { |f| f != "bulk" }.filter { |f| !f.empty? }.join(", ")
+end
+
+# UM customization: Only include text nodes within unittitle (excluding possible unitdates)
+to_field "title_ssm", extract_xpath("./did/unittitle", to_text: false) do |_record, accumulator|
+  accumulator.map! do |n|
+    title = n.dup
+    title.xpath(".//unitdate").remove
+    remove_bulk_text(title.text.strip)
+  end
+end
+to_field "title_tesim" do |_record, accumulator, context|
+  accumulator.concat context.output_hash.fetch("title_ssm", [])
+end
+
+# UM customization: Allow unitdates to be nested within unittitle
 to_field "unitdate_bulk_ssim", extract_xpath(
   './did/unitdate[@type="bulk"] | ./did/unittitle/unitdate[@type="bulk"]'
 )
