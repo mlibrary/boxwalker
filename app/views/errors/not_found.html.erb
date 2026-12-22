@@ -1,0 +1,29 @@
+<% @page_title = "Page not found - #{application_name}" %>
+
+<section class="mt-3 mb-3 reasonable-height">
+  <h1>Page not found</h1>
+
+  <p class="fs-4 mt-3">
+    Apologies, we cannot aid you in finding what you're looking for.
+    This can sometimes happen when:
+  </p>
+
+  <ul>
+    <li>The finding aid has been restructured</li>
+    <li>The page no longer exists</li>
+    <li>There's a slight typo in the web address</li>
+    <li>The web address wasn't copied fully</li>
+  </ul>
+
+  <p>
+    If you know what the page was supposed to be about,
+    you can try <a data-turbo="false" href="#q">searching</a> the Finding Aids for an updated version.
+  </p>
+
+  <p>
+    Please <strong><a href="<%= contact_link %>" referrerpolicy="unsafe-url">contact us</a></strong> if
+    you cannot find what you're looking for.
+  </p>
+
+  <p>Visit the <%= link_to "Finding Aids homepage", root_path %> to start over.</p>
+</section>

@@ -27,5 +27,25 @@ module Boxwalker
     # config.eager_load_paths << Rails.root.join("extras")
 
     config.settings = config_for(:settings)
+
+    # Show 404 errors in the site layout (ErrorsController), like production.
+    # Other errors use the static pages in public/.
+    # If the query string can't be read (e.g. ?q=%FF), show the 404 page without it.
+    # If the 404 page still fails, use public/404.html.
+    config.exceptions_app = lambda do |env|
+      static_pages = ActionDispatch::PublicExceptions.new(Rails.public_path)
+      return static_pages.call(env) unless env["PATH_INFO"] == "/404"
+
+      begin
+        begin
+          Rails.application.routes.call(env)
+        rescue ActionController::BadRequest
+          Rails.application.routes.call(env.merge("QUERY_STRING" => ""))
+        end
+      rescue StandardError => e
+        Rails.logger.error("404 page failed to render, serving public/404.html: #{e.class}: #{e.message}")
+        static_pages.call(env)
+      end
+    end
   end
 end
