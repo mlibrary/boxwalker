@@ -41,8 +41,17 @@ RSpec.describe "Not found pages", type: :request do
     expect(response.body).to be_empty
   end
 
-  it "falls back to the static 404 page when the query string can't be parsed" do
+  it "renders the not found page when the query string can't be parsed" do
     get "/no-such-page?q=%FF"
+
+    expect(response).to have_http_status(:not_found)
+    expect(response.body).to include("Page not found")
+  end
+
+  it "falls back to the static 404 page when the not found page fails" do
+    allow_any_instance_of(ErrorsController).to receive(:not_found).and_raise(StandardError)
+
+    get "/no-such-page"
 
     expect(response).to have_http_status(:not_found)
     expect(response.body).to include("The page you were looking for doesn't exist")
