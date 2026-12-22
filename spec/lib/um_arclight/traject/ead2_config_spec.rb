@@ -96,7 +96,12 @@ RSpec.describe "um_arclight/traject/ead2_config.rb" do
       )
       record = CompressedReader.new(StringIO.new(xml), {}).first
       @record_with_title_with_emphasis = index_fixture(record: record, repository: "bhl")
-      @record_with_title_with_emphasis = index_fixture(record: record, repository: "bhl")
+
+      fixture_path = Rails.root.join("spec/fixtures/clements/umich-wcl-m-4031.3bab.xml")
+      record = File.open(fixture_path, "r:UTF-8:UTF-8") do |file|
+        CompressedReader.new(file, {}).first
+      end
+      @record_with_component_with_bulk_dates = index_fixture(record: record, repository: "clements")
     end
 
     # CompressedReader collapses whitespace in the XML string, but Nokogiri's .text
@@ -149,6 +154,18 @@ RSpec.describe "um_arclight/traject/ead2_config.rb" do
     it "maps collection_ssim from normalized_title_ssm" do
       expect(result["collection_ssim"]).to eq result["normalized_title_ssm"]
     end
+
+    it "maps component title_ssm without nested unitdates" do
+      child_component = @record_with_component_with_bulk_dates["components"].first
+      expect(child_component["title_ssm"]).to eq([ "Herbert Babcock letters" ])
+    end
+
+    it "maps component normalized_title_ssm when bulk dates are present" do
+      child_component = @record_with_component_with_bulk_dates["components"].first
+      expect(child_component["normalized_title_ssm"]).to eq([
+        "Herbert Babcock letters, 1863-1867 (majority within 1866-1867)"
+      ])
+    end
   end
 
   describe "level" do
@@ -169,6 +186,12 @@ RSpec.describe "um_arclight/traject/ead2_config.rb" do
         CompressedReader.new(file, {}).first
       end
       @record_with_separate_unitdates_and_bulk = index_fixture(record: record, repository: "bhl")
+
+      fixture_path = Rails.root.join("spec/fixtures/clements/umich-wcl-m-4031.3bab.xml")
+      record = File.open(fixture_path, "r:UTF-8:UTF-8") do |file|
+        CompressedReader.new(file, {}).first
+      end
+      @record_with_component_with_bulk_dates = index_fixture(record: record, repository: "clements")
     end
 
     it "maps unitdate_inclusive_ssm with direct <did> children" do
@@ -184,6 +207,13 @@ RSpec.describe "um_arclight/traject/ead2_config.rb" do
       expect(@record_with_separate_unitdates_and_bulk["normalized_date_ssm"].first).to eq(
         "1910-2018 (majority within 1993-1999)"
       )
+    end
+
+    it "maps normalized_date_ssm for components when there are bulk dates" do
+      child_component = @record_with_component_with_bulk_dates["components"].first
+      expect(child_component["normalized_date_ssm"]).to eq([
+        "1863-1867 (majority within 1866-1867)"
+      ])
     end
 
     it "maps date_range_isim as an array of integers" do

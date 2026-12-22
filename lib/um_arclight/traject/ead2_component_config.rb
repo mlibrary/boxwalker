@@ -6,7 +6,6 @@ require "traject/nokogiri_reader"
 require "traject_plus"
 require "traject_plus/macros"
 require "arclight/level_label"
-require "arclight/normalized_date"
 require "arclight/normalized_title"
 require "active_model/conversion" ## Needed for Arclight::Repository
 require "active_support/core_ext/array/wrap"
@@ -14,6 +13,7 @@ require "arclight/digital_object"
 require "arclight/year_range"
 require "arclight/missing_id_strategy"
 require "arclight/traject/nokogiri_namespaceless_reader"
+require_relative "../normalized_date"
 
 # rubocop:disable Style/MixinUsage
 extend TrajectPlus::Macros
@@ -25,7 +25,7 @@ settings do
   # provide 'counter' # a global component counter to provide a global sort order for nested components
   # provide 'depth' # the current nesting depth of the component
   provide "component_traject_config", __FILE__
-  provide "date_normalizer", "Arclight::NormalizedDate"
+  provide "date_normalizer", "UmArclight::NormalizedDate"
   provide "title_normalizer", "Arclight::NormalizedTitle"
   provide "reader_class_name", "Arclight::Traject::NokogiriNamespacelessReader"
   provide "logger", Logger.new($stderr)
@@ -105,12 +105,36 @@ to_field "id" do |_record, accumulator, context|
 end
 
 to_field "title_filing_ssi", extract_xpath("./did/unittitle"), first_only
-to_field "title_ssm", extract_xpath("./did/unittitle")
-to_field "title_tesim", extract_xpath("./did/unittitle")
 
-to_field "unitdate_bulk_ssim", extract_xpath('./did/unitdate[@type="bulk"]')
-to_field "unitdate_inclusive_ssm", extract_xpath('./did/unitdate[@type="inclusive"]')
-to_field "unitdate_other_ssim", extract_xpath("./did/unitdate[not(@type)]")
+
+# NOTE: Some unittitles include extra commas and the word bulk so that it reads well when elements
+# are stripped out. This method removes those (for now) since we do not want them to be part of the title.
+def remove_bulk_text(value)
+  value.split(",").map(&:strip).filter { |f| f != "bulk" }.filter { |f| !f.empty? }.join(", ")
+end
+
+# UM customization: Only include text nodes within unittitle (excluding possible unitdates)
+to_field "title_ssm", extract_xpath("./did/unittitle", to_text: false) do |_record, accumulator|
+  accumulator.map! do |n|
+    title = n.dup
+    title.xpath(".//unitdate").remove
+    remove_bulk_text(title.text.strip)
+  end
+end
+to_field "title_tesim" do |_record, accumulator, context|
+  accumulator.concat context.output_hash.fetch("title_ssm", [])
+end
+
+# UM customization: Allow unitdates to be nested within unittitle
+to_field "unitdate_bulk_ssim", extract_xpath(
+  './did/unitdate[@type="bulk"] | ./did/unittitle/unitdate[@type="bulk"]'
+)
+to_field "unitdate_inclusive_ssm", extract_xpath(
+  './did/unitdate[@type="inclusive"] | ./did/unittitle/unitdate[@type="inclusive"]'
+)
+to_field "unitdate_other_ssim", extract_xpath(
+  "./did/unitdate[not(@type)] | ./did/unittitle/unitdate[not(@type)]"
+)
 
 to_field "normalized_date_ssm" do |_record, accumulator, context|
   accumulator << settings["date_normalizer"].constantize.new(
