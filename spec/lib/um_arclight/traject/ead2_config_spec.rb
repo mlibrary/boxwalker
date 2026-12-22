@@ -157,7 +157,7 @@ RSpec.describe "um_arclight/traject/ead2_config.rb" do
 
     it "maps component title_ssm without nested unitdates" do
       child_component = @record_with_component_with_bulk_dates["components"].first
-      expect(child_component["title_ssm"]).to eq(["Herbert Babcock letters"])
+      expect(child_component["title_ssm"]).to eq([ "Herbert Babcock letters" ])
     end
 
     it "maps component normalized_title_ssm when bulk dates are present" do
