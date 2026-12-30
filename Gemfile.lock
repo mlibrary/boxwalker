@@ -388,7 +388,7 @@ GEM
       redis-client (= 0.31.0)
     redis-client (0.31.0)
       connection_pool
-    redis-namespace (1.11.0)
+    redis-namespace (2.0.1)
       redis (>= 4)
     regexp_parser (2.13.1)
     reline (0.8.0)
@@ -396,13 +396,13 @@ GEM
     responders (3.2.1)
       actionpack (>= 7.0)
       railties (>= 7.0)
-    resque (3.2.0)
+    resque (3.3.2)
       base64 (~> 0.1)
       logger
       mono_logger (~> 1)
       multi_json (~> 1.0)
       redis (>= 4.0)
-      redis-namespace (~> 1.6)
+      redis-namespace (>= 1.8.2, < 3)
       sinatra (>= 2.0)
     resque-scheduler (5.1.1)
       base64 (~> 0.1)
@@ -523,7 +523,7 @@ GEM
     thruster (0.1.28-aarch64-linux)
     thruster (0.1.28-arm64-darwin)
     thruster (0.1.28-x86_64-linux)
-    tilt (2.9.0)
+    tilt (2.10.0)
     timeout (0.6.1)
     traject (3.9.1)
       base64
@@ -633,7 +633,7 @@ DEPENDENCIES
   puma (>= 5.0)
   rails (~> 8.1.4)
   redis
-  resque (~> 3.1)
+  resque (~> 3.3)
   resque-scheduler
   rsolr (>= 1.0, < 3)
   rspec-rails (~> 8.1)
@@ -812,11 +812,11 @@ CHECKSUMS
   rdoc (8.1.0) sha256=befc37880a5cfd36dcb176c748b5fd5ee39dd3536a75e81824e4972ce230f60a
   redis (6.1.1) sha256=dd9c591a518c21ba42aa8d275dc7068d25dc4a352911280a644ec2abd0ebe573
   redis-client (0.31.0) sha256=6820cb2a21e6795a823141f50fd25e655de2b8dc8ff833b43509a27b0263fd75
-  redis-namespace (1.11.0) sha256=e91a1aa2b2d888b6dea1d4ab8d39e1ae6fac3426161feb9d91dd5cca598a2239
+  redis-namespace (2.0.1) sha256=3ded745e5eb158269d205170b11de6018740da302520fefca7eced72fd476d7d
   regexp_parser (2.13.1) sha256=5aedb6b7c35688f51e86eef17a15374dfd287c83f4ca644b2c5f3ec50a33b44b
   reline (0.8.0) sha256=20788797551cb692dfb7a6b7e2b7e4de8560f31ba96c13582b359c5851f59837
   responders (3.2.1) sha256=c2772970cbda654c0e772d852e5a851e82cd8e96f5fa958650861ba75b8ffa84
-  resque (3.2.0) sha256=0eb8bb50948f0f2847778e83fc3c23dff0b10acc0274e2398272c688fd9809b3
+  resque (3.3.2) sha256=87b89573818bca3af1e1f414784c5390d2c5af1ef95719f4b557d0c265dfe423
   resque-scheduler (5.1.1) sha256=bccf2fcf05315afe56a04b9b8d86f709a24ab4fe765f78513b35506a479342c6
   retriable (5.0.1) sha256=181cc7ae5fe9b289b6611f0223ee8c5cd361175238fd602a2cd48c8b81c30742
   rexml (3.4.4) sha256=19e0a2c3425dfbf2d4fc1189747bdb2f849b6c5e74180401b15734bc97b5d142
@@ -852,7 +852,7 @@ CHECKSUMS
   thruster (0.1.28-aarch64-linux) sha256=74cfaab322198dd31c30265e82f092c13f651f24c257025f9d4d89b3f1c7c477
   thruster (0.1.28-arm64-darwin) sha256=3984853754e3ce3f41564e2ad72e117a77974429086e801ddab33a058bd1dd3f
   thruster (0.1.28-x86_64-linux) sha256=309c22dca620dc4974bd5672d18afe3d2383899dc712acb1c1d902ad55f2eef4
-  tilt (2.9.0) sha256=da5735d0280bba96e9a91041bb14aee435ccad5c17b0fa519249ae543d9aa3a5
+  tilt (2.10.0) sha256=b8c832e193e7e1c70a05d1c7154702499982d383c510c89d53127be468bba4f7
   timeout (0.6.1) sha256=78f57368a7e7bbadec56971f78a3f5ecbcfb59b7fcbb0a3ed6ddc08a5094accb
   traject (3.9.1) sha256=0a8187cac4eba0622e6fa298d078afecf4c45791588cb0f6711d70736ef56387
   traject_plus (2.0.1) sha256=442e9e9ad4bbbfa22214a71e7d5ac80a99778de3805d539ee57b141846c19084
